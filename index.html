@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAJA GADAI - Training & QA | Sistem Evaluasi & Form Assessment</title>
+  <style>
+    :root {
+      --rg-blue: #1d4ed8;
+      --rg-blue-dark: #1e3a8a;
+      --rg-navy: #0f172a;
+      --rg-gold: #f59e0b;
+      --rg-gold-soft: #fef3c7;
+      --rg-bg: #eef2ff;
+      --rg-card: rgba(255, 255, 255, 0.92);
+      --rg-surface: #f4f7ff;
+      --rg-border: rgba(30, 58, 138, 0.14);
+      --rg-text: #1e293b;
+      --rg-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      color: var(--rg-text);
+      background-color: var(--rg-bg);
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(245, 158, 11, 0.24), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(29, 78, 216, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(30, 58, 138, 0.14), transparent 45%),
+        linear-gradient(135deg, rgba(30, 58, 138, 0.045) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(245, 158, 11, 0.05) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(30, 58, 138, 0.045) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(245, 158, 11, 0.05) 25%, #eef2ff 25%);
+      background-position: 0 0, 0 0, 0 0, 24px 0, 24px 0, 0 0, 0 0;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px, 48px 48px, 48px 48px;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .rg-header {
+      background: linear-gradient(120deg, #0f172a 0%, var(--rg-blue-dark) 48%, var(--rg-blue) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+      border-bottom: 4px solid var(--rg-gold);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .rg-header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .rg-header p {
+      margin: 5px 0 0 0;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-enterprise {
+      background: linear-gradient(135deg, #fbbf24 0%, var(--rg-gold) 100%);
+      color: var(--rg-navy);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-mode {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .login-wrapper {
+      max-width: 440px;
+      margin: 48px auto;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #f8faff 100%);
+      border-radius: 20px;
+      padding: 32px 30px;
+      border: 1px solid var(--rg-border);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+      border-top: 5px solid var(--rg-gold);
+    }
+
+    .login-brand {
+      display: inline-block;
+      background: linear-gradient(90deg, #eff6ff 0%, #fef3c7 100%);
+      color: var(--rg-blue-dark);
+      border: 1px solid #bfdbfe;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .login-wrapper h2 {
+      margin: 0 0 6px 0;
+      color: var(--rg-blue-dark);
+      font-size: 22px;
+    }
+
+    .login-wrapper .sub {
+      margin: 0 0 22px 0;
+      font-size: 13px;
+      color: var(--rg-muted);
+    }
+
+    .login-error {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 395px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #f5f8ff 100%);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 26px rgba(30, 58, 138, 0.08);
+      border: 1px solid var(--rg-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rg-blue-dark) 0%, var(--rg-blue) 60%, var(--rg-gold) 100%);
+    }
+
+    h2.section-title {
+      font-size: 18px;
+      color: var(--rg-blue-dark);
+      margin: 0 0 16px 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(29, 78, 216, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+      color: #78350f;
+      border: 1px solid #f59e0b66;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .form-grid .input-group {
+      margin-bottom: 0;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .input-group input,
+    .input-group select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--rg-text);
+      transition: all 0.15s ease;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--rg-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1px solid #c7d2fe;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      color: var(--rg-blue-dark);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #dbeafe;
+      border-color: var(--rg-blue);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--rg-blue-dark) 0%, var(--rg-blue) 100%);
+      color: #ffffff;
+      border-color: var(--rg-blue-dark);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .criteria-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .criteria-item {
+      border: 1px solid rgba(29, 78, 216, 0.16);
+      border-radius: 14px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.05);
+    }
+
+    .criteria-item.softskill {
+      background: linear-gradient(135deg, #f8faff 0%, #eef4ff 65%, #fffbeb 100%);
+      border-left: 5px solid var(--rg-blue-dark);
+    }
+
+    .criteria-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .criteria-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-bobot {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: var(--rg-blue-dark);
+      border: 1px solid #93c5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .criteria-desc {
+      font-size: 12px;
+      color: var(--rg-muted);
+      margin: 5px 0 11px 0;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--rg-blue);
+      background: #eff6ff;
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--rg-blue-dark);
+      cursor: pointer;
+    }
+
+    .auto-note {
+      margin-top: 11px;
+      padding: 10px 13px;
+      background: linear-gradient(90deg, rgba(239, 246, 255, 0.95) 0%, rgba(254, 243, 199, 0.55) 100%);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      border-left: 3px solid var(--rg-gold);
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #1e3a8a;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+    }
+
+    .score-box {
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      background: linear-gradient(160deg, #eff6ff 0%, #ffffff 55%, #fef3c7 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .score-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rg-blue-dark);
+      letter-spacing: 0.6px;
+    }
+
+    .score-value {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--rg-blue-dark);
+      line-height: 1.1;
+      margin: 4px 0 10px 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-fail { background: #fee2e2; color: #b91c1c; }
+    .status-pass { background: #dcfce7; color: #15803d; }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(30, 58, 138, 0.14);
+      gap: 10px;
+    }
+
+    .copy-box {
+      margin-top: 14px;
+    }
+
+    .copy-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rg-blue-dark);
+      margin-bottom: 6px;
+    }
+
+    #hasilCopy {
+      height: 290px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      resize: vertical;
+      background: linear-gradient(180deg, #f8faff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary,
+    .btn-gold,
+    .btn-secondary,
+    .btn-success {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover,
+    .btn-gold:hover,
+    .btn-secondary:hover,
+    .btn-success:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-row .btn-primary,
+    .btn-row .btn-success,
+    .btn-row .btn-secondary {
+      margin-top: 0;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--rg-blue-dark) 0%, var(--rg-blue) 100%); color: #ffffff; }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24 0%, var(--rg-gold) 100%); color: var(--rg-navy); }
+    .btn-success { background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: var(--rg-text); }
+
+    .copy-feedback {
+      font-size: 12px;
+      color: #15803d;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .main-grid, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar { position: static; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .tabs, .btn-primary, .btn-gold, .btn-secondary, .btn-success, .btn-logout, .copy-box, .btn-row { display: none; }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="rg-header">
+      <div>
+        <h1>RAJA GADAI - TRAINING &amp; QA</h1>
+        <p id="headerSubtitle">Sistem Evaluasi &amp; Sertifikasi Kompetensi Customer Service / Kasir</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge-mode hidden" id="badgeMode">MODE: CS</span>
+        <span class="badge-enterprise">ENTERPRISE ASSESSMENT</span>
+        <button type="button" class="btn-logout hidden" id="btnLogout" onclick="logoutSistem()">Keluar</button>
+      </div>
+    </header>
+
+    <section class="login-wrapper" id="loginSection">
+      <span class="login-brand">PORTAL INTERNAL RAJA GADAI</span>
+      <h2>Login Penilai / Trainer</h2>
+      <p class="sub">Pilih jenis penilaian dan masuk untuk mengakses formulir evaluasi.</p>
+
+      <div class="login-error" id="loginError">Username atau password tidak sesuai.</div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="loginMode">Jenis Penilaian</label>
+          <select id="loginMode">
+            <option value="cs">Penilaian CS (Customer Service)</option>
+            <option value="kasir">Penilaian Kasir</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="loginUser">Username / NIK</label>
+          <input type="text" id="loginUser" placeholder="Masukkan username atau NIK" required />
+        </div>
+        <div class="input-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="Masukkan password" required />
+        </div>
+        <button type="submit" class="btn-primary">Masuk ke Sistem</button>
+      </form>
+    </section>
+
+    <main class="main-grid hidden" id="appSection">
+      <div class="left-stack">
+        <section class="card">
+          <h2 class="section-title">1. Informasi Peserta &amp; Sesi Uji</h2>
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="namaPeserta">Nama</label>
+              <input type="text" id="namaPeserta" placeholder="Nama lengkap karyawan" oninput="hitungSemua()" />
+            </div>
+            <div class="input-group">
+              <label for="nikPeserta">ID</label>
+              <input type="text" id="nikPeserta" placeholder="ID / NIK karyawan" oninput="hitungSemua()" />
+            </div>
+            <div class="input-group">
+              <label for="posisiPeserta">Posisi</label>
+              <input type="text" id="posisiPeserta" placeholder="Customer Service / Kasir" oninput="hitungSemua()" />
+            </div>
+            <div class="input-group">
+              <label for="cabangBatch">Cabang</label>
+              <input type="text" id="cabangBatch" placeholder="Nama cabang" oninput="hitungSemua()" />
+            </div>
+            <div class="input-group">
+              <label for="hasilPretest">Hasil Pretest</label>
+              <input type="number" id="hasilPretest" placeholder="0 - 100" oninput="hitungSemua()" />
+            </div>
+            <div class="input-group">
+              <label for="hasilPostest">Hasil Postest</label>
+              <input type="number" id="hasilPostest" placeholder="0 - 100" oninput="hitungSemua()" />
+            </div>
+            <div class="input-group">
+              <label for="namaTrainer">Nama Trainer</label>
+              <input type="text" id="namaTrainer" placeholder="Nama trainer" oninput="hitungSemua()" />
+            </div>
+            <div class="input-group">
+              <label for="tanggalAssessment">Tanggal Assessment</label>
+              <input type="date" id="tanggalAssessment" oninput="hitungSemua()" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">
+            <span id="softskillSectionTitle">2. Penilaian Softskill &amp; Pengetahuan Operasional</span>
+            <span class="section-tag" id="softskillSectionTag">Sesuai Form Assessment CS</span>
+          </h2>
+          <div class="criteria-list" id="softskillList"></div>
+        </section>
+
+        <section class="card" id="hardskillSection">
+          <h2 class="section-title">
+            3. Modul Uji Teknis Barang Jaminan (Hardskill)
+            <span class="section-tag">Ceklisan Terpisah per Barang</span>
+          </h2>
+
+          <div class="tabs" id="categoryTabs">
+            <button type="button" class="tab-btn active" onclick="gantiKategori('hp_android', this)">HP Android</button>
+            <button type="button" class="tab-btn" onclick="gantiKategori('iphone', this)">iPhone</button>
+            <button type="button" class="tab-btn" onclick="gantiKategori('laptop', this)">Laptop Windows</button>
+            <button type="button" class="tab-btn" onclick="gantiKategori('macbook', this)">MacBook</button>
+            <button type="button" class="tab-btn" onclick="gantiKategori('kamera', this)">Kamera</button>
+            <button type="button" class="tab-btn" onclick="gantiKategori('lainnya', this)">Lainnya</button>
+          </div>
+
+          <div class="criteria-list" id="criteriaList"></div>
+        </section>
+      </div>
+
+      <aside class="card sidebar">
+        <h2 class="section-title">Hasil Evaluasi Real-Time</h2>
+
+        <div class="score-box">
+          <div class="score-label">SKOR AKHIR KESELURUHAN</div>
+          <div class="score-value" id="skorAkhir">0</div>
+          <div class="status-pill status-fail" id="statusBadge">TIDAK LULUS / REMEDIAL</div>
+        </div>
+
+        <div class="summary-row" id="rowKategoriAktif">
+          <span>Kategori Aktif:</span>
+          <strong id="labelKategori">HP Android</strong>
+        </div>
+        <div class="summary-row">
+          <span id="labelBobotSoftskill">Softskill (40%):</span>
+          <strong id="nilaiSoftskill">0.0 / 40</strong>
+        </div>
+        <div class="summary-row" id="rowBobotTeknis">
+          <span>Teknis Hardskill (60%):</span>
+          <strong id="nilaiTeknis">0.0 / 60</strong>
+        </div>
+
+        <div class="copy-box">
+          <label for="hasilCopy">Ringkasan &amp; Penjelasan (Siap Salin / Download)</label>
+          <textarea id="hasilCopy" readonly></textarea>
+        </div>
+
+        <button type="button" class="btn-gold" onclick="copyRingkasan()">Copy Hasil Penilaian</button>
+        <div class="btn-row">
+          <button type="button" class="btn-success" onclick="downloadFileWord()">Download Word (.doc)</button>
+          <button type="button" class="btn-secondary" onclick="downloadFileTxt()">Download TXT (.txt)</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback"></div>
+        <button type="button" class="btn-primary" onclick="window.print()">Cetak Berita Acara / PDF</button>
+        <button type="button" class="btn-secondary" onclick="resetPenilaian()">Reset Penilaian</button>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const skalaForm = [
+      { val: 1, label: "Sangat Buruk", faktor: 0.2 },
+      { val: 2, label: "Buruk", faktor: 0.4 },
+      { val: 3, label: "Cukup", faktor: 0.6 },
+      { val: 4, label: "Baik", faktor: 0.8 },
+      { val: 5, label: "Sangat Baik", faktor: 1.0 }
+    ];
+
+    const dataSoftskillCS = [
+      {
+        id: "ss_attitude",
+        judul: "Attitude Karyawan",
+        deskripsi: "Etika kerja, kedisiplinan, kesopanan, dan sikap terbuka terhadap arahan.",
+        template: {
+          5: "Menunjukkan etika kerja yang sangat profesional, disiplin, sopan, proaktif, serta responsif dalam menerima dan menindaklanjuti setiap arahan.",
+          4: "Menunjukkan sikap kerja yang baik, kooperatif, sopan, dan mampu menjalankan arahan trainer secara konsisten sesuai ketentuan.",
+          3: "Menunjukkan etika kerja yang cukup memadai, namun masih diperlukan peningkatan dalam hal inisiatif, konsistensi disiplin, dan ketelitian.",
+          2: "Sikap kerja belum optimal; diperlukan pembinaan lebih lanjut terkait kedisiplinan, tanggung jawab, dan penerimaan terhadap arahan.",
+          1: "Belum menunjukkan sikap kerja profesional yang sesuai dengan nilai dan standar etika perusahaan selama proses evaluasi berlangsung."
+        }
+      },
+      {
+        id: "ss_grooming",
+        judul: "Grooming",
+        deskripsi: "Kerapian seragam, ID card, rambut, penampilan, dan kebersihan diri sesuai standar.",
+        template: {
+          5: "Penampilan sangat rapi, profesional, dan sepenuhnya memenuhi seluruh standar grooming serta kelengkapan atribut seragam perusahaan.",
+          4: "Penampilan rapi dan telah memenuhi standar grooming Customer Service perusahaan dengan baik.",
+          3: "Penampilan cukup rapi dan sesuai standar dasar, namun masih terdapat beberapa detail atribut atau kerapian kecil yang perlu disempurnakan.",
+          2: "Penampilan kurang rapi dan belum sepenuhnya mencerminkan standar grooming pelayanan yang ditetapkan perusahaan.",
+          1: "Penampilan tidak memenuhi standar grooming perusahaan sehingga memerlukan penyesuaian segera sebelum bertugas di layanan operasional."
+        }
+      },
+      {
+        id: "ss_service",
+        judul: "Service Excellence",
+        deskripsi: "Senyum, sapa, salam, intonasi ramah, empati, dan fokus pada kenyamanan nasabah.",
+        template: {
+          5: "Menerapkan standar Service Excellence secara konsisten dengan sikap ramah, empati, komunikasi yang jelas, serta mampu membangun kenyamanan nasabah.",
+          4: "Memberikan pelayanan yang baik dan ramah dengan alur komunikasi yang efektif sesuai standar pelayanan cabang.",
+          3: "Pelayanan sudah cukup baik, namun intonasi suara, kehangatan interaksi, dan ekspresi saat menyambut nasabah masih perlu ditingkatkan.",
+          2: "Penerapan standar pelayanan belum optimal; interaksi dengan nasabah masih cenderung kaku dan kurang responsif.",
+          1: "Belum menerapkan standar dasar Service Excellence dalam interaksi pelayanan kepada nasabah."
+        }
+      },
+      {
+        id: "ss_handling",
+        judul: "Handling Customer",
+        deskripsi: "Kemampuan menjawab pertanyaan, menangani keluhan, dan menjaga emosi tetap tenang.",
+        template: {
+          5: "Mampu mengelola interaksi nasabah dengan sangat tenang, empatik, dan solutif, termasuk saat menghadapi pertanyaan kritis maupun keluhan.",
+          4: "Mampu menangani kebutuhan dan pertanyaan nasabah dengan baik, menjaga sikap profesional, serta menyampaikan solusi secara jelas.",
+          3: "Cukup mampu menangani pelayanan nasabah pada situasi standar, namun masih memerlukan latihan dalam mengelola keluhan atau situasi eskalasi.",
+          2: "Kurang sigap dalam merespons kebutuhan maupun keberatan nasabah serta masih ragu dalam memberikan alternatif solusi.",
+          1: "Belum mampu menangani interaksi dan keluhan nasabah secara tepat sesuai ketentuan pelayanan perusahaan."
+        }
+      },
+      {
+        id: "ss_tugas",
+        judul: "Pengetahuan Tugas dan Tanggung Jawab (Penjelasan FPT, Negosiasi, Admin, dll)",
+        deskripsi: "Pemahaman alur kerja CS: FPT, negosiasi nilai gadai, administrasi, dan edukasi nasabah.",
+        template: {
+          5: "Menguasai secara menyeluruh tugas dan tanggung jawab Customer Service, termasuk penjelasan FPT, strategi negosiasi, rincian biaya admin, dan edukasi nasabah.",
+          4: "Memahami tugas dan tanggung jawab posisi dengan baik; penjelasan mengenai FPT, negosiasi, dan biaya administrasi disampaikan dengan jelas dan akurat.",
+          3: "Cukup memahami alur kerja dasar Customer Service, namun kejelasan penjelasan FPT atau keterampilan negosiasi masih perlu diperdalam.",
+          2: "Pemahaman terhadap tugas pokok masih kurang; beberapa informasi penting terkait FPT, negosiasi, atau biaya administrasi sering terlewat.",
+          1: "Belum menguasai tugas dan tanggung jawab dasar sebagai Customer Service sehingga memerlukan pelatihan ulang secara terstruktur."
+        }
+      },
+      {
+        id: "ss_sop",
+        judul: "Pengetahuan Standar Operasional Prosedur (SOP)",
+        deskripsi: "Kepatuhan terhadap alur transaksi, verifikasi identitas, dan aturan risiko operasional.",
+        template: {
+          5: "Menguasai Standar Operasional Prosedur (SOP) secara komprehensif, termasuk tahapan verifikasi, alur transaksi, dan mitigasi risiko operasional.",
+          4: "Memahami SOP operasional dengan baik dan mampu menerapkannya secara runtut sesuai ketentuan perusahaan.",
+          3: "Cukup memahami SOP dasar, namun masih memerlukan pengingat atau pendampingan pada beberapa tahapan verifikasi yang lebih detail.",
+          2: "Pemahaman terhadap SOP masih terbatas; terdapat beberapa tahapan prosedur penting yang belum dijalankan secara tepat.",
+          1: "Belum memahami SOP operasional yang berlaku sehingga berpotensi menimbulkan ketidaksesuaian dan risiko pada transaksi."
+        }
+      }
+    ];
+
+    const dataSoftskillKasir = [
+      {
+        id: "ks_attitude",
+        judul: "Attitude Karyawan",
+        deskripsi: "Etika kerja, kedisiplinan, kesopanan, dan sikap terbuka terhadap arahan.",
+        template: {
+          5: "Menunjukkan etika kerja yang sangat profesional, disiplin, sopan, proaktif, serta responsif terhadap arahan operasional kasir.",
+          4: "Menunjukkan sikap kerja yang baik, kooperatif, sopan, dan mampu menjalankan arahan trainer secara konsisten.",
+          3: "Menunjukkan etika kerja yang cukup memadai, namun masih diperlukan peningkatan dalam inisiatif dan konsistensi disiplin.",
+          2: "Sikap kerja belum optimal; diperlukan pembinaan lebih lanjut terkait kedisiplinan dan respon terhadap arahan.",
+          1: "Belum menunjukkan sikap kerja profesional yang sesuai dengan standar etika perusahaan selama evaluasi."
+        }
+      },
+      {
+        id: "ks_grooming",
+        judul: "Grooming",
+        deskripsi: "Kerapian seragam, ID card, rambut, penampilan, dan kebersihan diri sesuai standar.",
+        template: {
+          5: "Penampilan sangat rapi, profesional, dan memenuhi seluruh standar grooming serta kelengkapan atribut seragam kasir.",
+          4: "Penampilan rapi dan telah memenuhi standar grooming perusahaan dengan baik.",
+          3: "Penampilan cukup rapi, namun masih terdapat beberapa detail kerapian atau atribut kecil yang perlu disempurnakan.",
+          2: "Penampilan kurang rapi dan belum sepenuhnya mencerminkan standar grooming pelayanan perusahaan.",
+          1: "Penampilan tidak memenuhi standar grooming sehingga memerlukan penyesuaian segera sebelum bertugas."
+        }
+      },
+      {
+        id: "ks_service",
+        judul: "Service Excellence",
+        deskripsi: "Senyum, sapa, salam, intonasi ramah, empati, dan fokus pada kenyamanan nasabah.",
+        template: {
+          5: "Menerapkan Service Excellence secara konsisten dengan sikap ramah, empati, komunikasi jelas, dan menjaga kenyamanan nasabah di loket.",
+          4: "Memberikan pelayanan yang baik dan ramah dengan alur komunikasi kasir yang efektif.",
+          3: "Pelayanan cukup baik, namun intonasi suara dan kehangatan saat melayani nasabah masih perlu ditingkatkan.",
+          2: "Penerapan standar pelayanan belum optimal; interaksi di loket masih cenderung kaku dan kurang responsif.",
+          1: "Belum menerapkan standar dasar Service Excellence dalam pelayanan kasir."
+        }
+      },
+      {
+        id: "ks_complain",
+        judul: "Handling Complain",
+        deskripsi: "Kemampuan merespons keluhan pembayaran, selisih, atau antrean dengan tenang dan solutif.",
+        template: {
+          5: "Sangat tenang, empatik, dan solutif dalam menangani keluhan nasabah terkait transaksi maupun antrean loket.",
+          4: "Mampu menangani keluhan nasabah dengan baik, menjaga sikap profesional, dan mengarahkan solusi secara tepat.",
+          3: "Cukup mampu menangani komplain standar, namun masih memerlukan latihan saat menghadapi situasi eskalasi.",
+          2: "Kurang sigap dalam merespons keluhan nasabah dan masih ragu dalam memberikan penjelasan solusi.",
+          1: "Belum mampu menangani keluhan nasabah secara tepat sesuai ketentuan pelayanan perusahaan."
+        }
+      },
+      {
+        id: "ks_tugas",
+        judul: "Pengetahuan Tugas dan Tanggung Jawab (Penjelasan FPT, Negosiasi, Admin, dll)",
+        deskripsi: "Pemahaman alur kerja kasir & pendukung: FPT, negosiasi, biaya admin, pelunasan/cicilan, dll.",
+        template: {
+          5: "Menguasai secara menyeluruh tugas dan tanggung jawab kasir, termasuk penjelasan FPT, negosiasi, biaya admin, dan administrasi transaksi.",
+          4: "Memahami tugas dan tanggung jawab dengan baik; penjelasan FPT, negosiasi, dan biaya admin disampaikan secara jelas.",
+          3: "Cukup memahami tugas pokok, namun kejelasan penjelasan FPT, negosiasi, atau biaya admin masih perlu diperdalam.",
+          2: "Pemahaman terhadap tugas pokok masih kurang; beberapa informasi penting terkait FPT/admin sering terlewat.",
+          1: "Belum menguasai tugas dan tanggung jawab dasar sehingga memerlukan pelatihan ulang."
+        }
+      },
+      {
+        id: "ks_sop",
+        judul: "Pengetahuan Standar Operasional Prosedur (SOP)",
+        deskripsi: "Kepatuhan terhadap alur kas masuk/keluar, validasi bukti, dan aturan risiko operasional.",
+        template: {
+          5: "Menguasai SOP kasir secara komprehensif, termasuk otorisasi transaksi, validasi data, dan mitigasi risiko operasional.",
+          4: "Memahami SOP kasir dengan baik dan mampu menerapkannya secara runtut sesuai ketentuan.",
+          3: "Cukup memahami SOP dasar, namun masih memerlukan pengingat pada beberapa tahapan detail.",
+          2: "Pemahaman terhadap SOP masih terbatas; terdapat tahapan prosedur penting yang belum dijalankan tepat.",
+          1: "Belum memahami SOP operasional yang berlaku sehingga berpotensi menimbulkan risiko transaksi."
+        }
+      },
+      {
+        id: "ks_sistem",
+        judul: "Sistem Kasir",
+        deskripsi: "Penguasaan pengoperasian aplikasi/sistem kasir, input transaksi, cetak bukti, dan rekonsiliasi.",
+        template: {
+          5: "Sangat mahir mengoperasikan sistem kasir, input transaksi cepat dan akurat, serta memahami alur tutup buku/rekonsiliasi.",
+          4: "Mampu mengoperasikan sistem kasir dengan baik dan menyelesaikan transaksi utama sesuai prosedur.",
+          3: "Cukup mampu menggunakan sistem kasir pada transaksi standar, namun kecepatan dan pengecekan menu lanjutan perlu ditingkatkan.",
+          2: "Kurang lancar mengoperasikan sistem kasir dan masih memerlukan pendampingan saat input transaksi.",
+          1: "Belum menguasai pengoperasian sistem kasir sehingga berisiko menghambat proses transaksi."
+        }
+      },
+      {
+        id: "ks_ketelitian",
+        judul: "Ketelitian",
+        deskripsi: "Akurasi perhitungan uang fisik, nominal transaksi, identitas nasabah, dan kesesuaian dokumen.",
+        template: {
+          5: "Memiliki ketelitian sangat tinggi; perhitungan uang fisik, nominal, dan dokumen transaksi akurat tanpa kesalahan.",
+          4: "Teliti dalam menghitung nominal dan memeriksa kelengkapan transaksi dengan tingkat kesalahan sangat minimal.",
+          3: "Cukup teliti, namun masih perlu pengecekan ulang pada nominal besar atau detail dokumen tertentu.",
+          2: "Kurang teliti; ditemukan beberapa potensi kekeliruan perhitungan atau pencatatan saat uji praktik.",
+          1: "Ketelitian sangat kurang dan berisiko tinggi menimbulkan selisih kas maupun kesalahan administrasi."
+        }
+      }
+    ];
+
+    const labelKategoriMap = {
+      hp_android: "HP Android",
+      iphone: "iPhone",
+      laptop: "Laptop Windows",
+      macbook: "MacBook",
+      kamera: "Kamera",
+      lainnya: "Lainnya"
+    };
+
+    const dataHardskill = {
+      hp_android: [
+        { id: "and_inter", judul: "HP Inter", deskripsi: "Kemampuan mengenali unit eks-inter (ciri fisik, kode region, sinyal/IMEI).", bobot: 8 },
+        { id: "and_hdc", judul: "HP HDC", deskripsi: "Kemampuan mendeteksi unit replika/HDC (hardware, kamera, sensor, sistem).", bobot: 9 },
+        { id: "and_restart", judul: "Fungsi Restart", deskripsi: "Pemahaman fungsi restart (ditanya) dan memastikan unit normal setelah reboot.", bobot: 8 },
+        { id: "and_cicilan", judul: "APK Cicilan", deskripsi: "Pengecekan aplikasi kredit/paylater/finance terkunci atau blokir.", bobot: 8 },
+        { id: "and_frp", judul: "FRP Bypass", deskripsi: "Deteksi indikasi bypass akun Google / FRP dan risiko reset pabrik.", bobot: 8 },
+        { id: "and_spek", judul: "Spesifikasi", deskripsi: "Ketepatan menyebutkan chipset/SoC, RAM, storage, dan kesesuaian unit.", bobot: 9 },
+        { id: "and_imei", judul: "Cek IMEI, Sinyal & Blokir", deskripsi: "Kesesuaian IMEI fisik, sistem (*#06#), dan sinyal operator.", bobot: 10 },
+        { id: "and_akun", judul: "Bebas Akun Google & Kunci Layar", deskripsi: "Akun Google, Mi Cloud, Samsung Account sudah logout bersih.", bobot: 10 },
+        { id: "and_lcd", judul: "Cek LCD, Touchscreen & Shadow", deskripsi: "Cek dead pixel, shadow, layar gantian, dan sensitivitas sentuh.", bobot: 10 },
+        { id: "and_fungsi", judul: "Cek Kamera, Speaker, Mic & Fingerprint", deskripsi: "Uji kamera depan/belakang, suara, mikrofon, sensor sidik jari, dan tombol.", bobot: 10 },
+        { id: "and_fisik", judul: "Cek Baterai, Body & Kelengkapan", deskripsi: "Baterai tidak kembung, charging normal, dusbox & charger.", bobot: 10 }
+      ],
+      iphone: [
+        { id: "ip_spek", judul: "Spesifikasi", deskripsi: "Ketepatan menyebutkan seri, kapasitas storage, chip, dan kesesuaian unit.", bobot: 10 },
+        { id: "ip_bypass", judul: "Bypass", deskripsi: "Deteksi unit iCloud bypass / hello screen bypass dan risiko update/reset.", bobot: 10 },
+        { id: "ip_hdc", judul: "iPhone HDC", deskripsi: "Kemampuan mendeteksi unit replika/HDC iPhone (tampilan, iOS, kamera, sensor).", bobot: 10 },
+        { id: "ip_sim_mdm_panic", judul: "SIM Lock / MDM / Panic Full", deskripsi: "Pengecekan status SIM lock, profil MDM/remote management, dan log Panic Full.", bobot: 12 },
+        { id: "ip_garansi", judul: "Cek Garansi iPhone iBox / Inter / Bea Cukai", deskripsi: "Verifikasi asal unit, status garansi resmi/inter, dan registrasi IMEI/Bea Cukai.", bobot: 12 },
+        { id: "ip_icloud", judul: "Bebas iCloud / Find My iPhone", deskripsi: "Activation Lock mati dan Apple ID sudah logout bersih.", bobot: 12 },
+        { id: "ip_lcd", judul: "Cek LCD, True Tone & Face ID", deskripsi: "Cek layar original/gantian, True Tone aktif, dan Face ID berfungsi.", bobot: 12 },
+        { id: "ip_bh", judul: "Cek Battery Health & Kondisi Baterai", deskripsi: "Persentase Battery Health, pesan servis, dan suhu saat charging.", bobot: 11 },
+        { id: "ip_fungsi", judul: "Cek Kamera, Audio, Port & Body", deskripsi: "Uji kamera, speaker, mic, port Lightning/USB-C, dan bezel.", bobot: 11 }
+      ],
+      laptop: [
+        { id: "lap_spek", judul: "Spesifikasi", deskripsi: "Ketepatan menyebutkan prosesor, RAM, penyimpanan, GPU, dan kesesuaian unit.", bobot: 20 },
+        { id: "lap_bios", judul: "Cek BIOS", deskripsi: "Pengecekan akses BIOS, password BIOS, BitLocker, dan status keamanan.", bobot: 20 },
+        { id: "lap_layar", judul: "Cek Layar, Engsel & Keyboard", deskripsi: "Cek dead pixel, white spot, engsel kokoh, dan seluruh tombol keyboard.", bobot: 20 },
+        { id: "lap_port", judul: "Kesesuaian Port & Penyimpanan", deskripsi: "Cek kesehatan SSD/HDD, Wi-Fi, USB, HDMI, dan audio.", bobot: 20 },
+        { id: "lap_baterai", judul: "Cek Baterai, Charger & Body", deskripsi: "Daya tahan baterai, charger original, dan kondisi casing.", bobot: 20 }
+      ],
+      macbook: [
+        { id: "mac_spek", judul: "Spesifikasi", deskripsi: "Ketepatan menyebutkan seri, chip M/Intel, RAM, SSD, dan kesesuaian unit.", bobot: 15 },
+        { id: "mac_icloud", judul: "Bebas iCloud, Find My Mac & MDM", deskripsi: "Pastikan Activation Lock mati dan bukan unit MDM/perusahaan.", bobot: 25 },
+        { id: "mac_baterai", judul: "Cek Cycle Count & Status Baterai", deskripsi: "Periksa jumlah cycle count dan status Normal/Service Recommended.", bobot: 20 },
+        { id: "mac_layar", judul: "Cek Retina Display, Keyboard & Trackpad", deskripsi: "Cek staingate, dead pixel, True Tone, Touch Bar, dan trackpad.", bobot: 20 },
+        { id: "mac_fisik", judul: "Cek Fisik Body, Port & Charger", deskripsi: "Kondisi aluminium, port Thunderbolt/MagSafe, dan kelengkapan.", bobot: 20 }
+      ],
+      kamera: [
+        { id: "cam_jenis", judul: "Jenis Kamera", deskripsi: "Ketepatan mengidentifikasi tipe kamera (DSLR, mirrorless, pocket, action cam).", bobot: 15 },
+        { id: "cam_spek", judul: "Spesifikasi", deskripsi: "Ketepatan menyebutkan mount, resolusi sensor, seri lensa, dan fitur utama.", bobot: 15 },
+        { id: "cam_sensor", judul: "Cek Sensor, Jamur & Fogging Lensa", deskripsi: "Sensor bersih dari goresan/debu berat dan optik lensa bebas jamur.", bobot: 20 },
+        { id: "cam_shutter", judul: "Cek Shutter Count & Autofokus", deskripsi: "Uji ketajaman autofokus, suara shutter, stabilisasi, dan flash.", bobot: 18 },
+        { id: "cam_lcd", judul: "Cek LCD, Viewfinder & Dial", deskripsi: "Uji layar lipat/sentuh, EVF/OVF, slot memori, dan tombol navigasi.", bobot: 16 },
+        { id: "cam_fisik", judul: "Cek Fisik Grip, Baterai & Kelengkapan", deskripsi: "Kondisi karet grip, baterai, charger, lens cap, dan tas.", bobot: 16 }
+      ],
+      lainnya: [
+        { id: "oth_identitas", judul: "Cek Keaslian & Nomor Seri", deskripsi: "Verifikasi keaslian unit dan kesesuaian serial number.", bobot: 35 },
+        { id: "oth_fungsi", judul: "Uji Fungsi Utama Barang", deskripsi: "Memastikan seluruh fungsi inti barang bekerja normal.", bobot: 35 },
+        { id: "oth_fisik", judul: "Kondisi Fisik & Kelengkapan", deskripsi: "Minus fisik, aksesori bawaan, nota/dusbox.", bobot: 30 }
+      ]
+    };
+
+    const skalaHardskill = [
+      { label: "3 - Sempurna (100%)", faktor: 1.0, val: 3 },
+      { label: "2 - Baik (75%)", faktor: 0.75, val: 2 },
+      { label: "1 - Kurang (40%)", faktor: 0.4, val: 1 },
+      { label: "0 - Gagal / Terlewat", faktor: 0.0, val: 0 }
+    ];
+
+    let modePenilaian = "cs";
+    let kategoriAktif = "hp_android";
+    let stateSoftskill = {};
+    let stateHardskill = {};
+    let lastSkorAkhir = 0;
+    let lastLulus = false;
+
+    function getActiveSoftskillList() {
+      return modePenilaian === "kasir" ? dataSoftskillKasir : dataSoftskillCS;
+    }
+
+    function applyModeUI() {
+      const isKasir = modePenilaian === "kasir";
+      const badgeMode = document.getElementById("badgeMode");
+      badgeMode.classList.remove("hidden");
+      badgeMode.textContent = isKasir ? "MODE: KASIR" : "MODE: CS";
+
+      document.getElementById("headerSubtitle").textContent = isKasir
+        ? "Sistem Evaluasi & Sertifikasi Kompetensi Kasir"
+        : "Sistem Evaluasi & Sertifikasi Kompetensi Customer Service";
+
+      document.getElementById("softskillSectionTitle").textContent = isKasir
+        ? "2. Penilaian Kasir & Operasional"
+        : "2. Penilaian Softskill & Pengetahuan Operasional";
+
+      document.getElementById("softskillSectionTag").textContent = isKasir
+        ? "Sesuai Form Assessment Kasir"
+        : "Sesuai Form Assessment CS";
+
+      document.getElementById("hardskillSection").classList.toggle("hidden", isKasir);
+      document.getElementById("rowKategoriAktif").classList.toggle("hidden", isKasir);
+      document.getElementById("rowBobotTeknis").classList.toggle("hidden", isKasir);
+      document.getElementById("labelBobotSoftskill").textContent = isKasir
+        ? "Nilai Kasir (100%):"
+        : "Softskill (40%):";
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const mode = document.getElementById("loginMode").value;
+      const user = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+      const errEl = document.getElementById("loginError");
+
+      if (user === "trainer.rg" && pass === "rajagadai2026") {
+        modePenilaian = mode;
+        errEl.style.display = "none";
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("appSection").classList.remove("hidden");
+        document.getElementById("btnLogout").classList.remove("hidden");
+        applyModeUI();
+        renderSoftskill();
+        renderHardskill();
+        hitungSemua();
+      } else {
+        errEl.style.display = "block";
+      }
+    }
+
+    function logoutSistem() {
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("btnLogout").classList.add("hidden");
+      document.getElementById("badgeMode").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
+    }
+
+    function renderSoftskill() {
+      const list = getActiveSoftskillList();
+      const container = document.getElementById("softskillList");
+      container.innerHTML = "";
+
+      list.forEach(item => {
+        const val = stateSoftskill[item.id];
+        const card = document.createElement("div");
+        card.className = "criteria-item softskill";
+
+        const opsiHTML = skalaForm.map(op => `
+          <label class="option-label">
+            <input type="radio" name="${item.id}" value="${op.val}" ${val === op.val ? "checked" : ""} onchange="pilihSoftskill('${item.id}', ${op.val})">
+            ${op.label}
+          </label>
+        `).join("");
+
+        const noteText = val ? item.template[val] : "Pilih skor untuk menampilkan penjelasan profesional secara otomatis.";
+
+        card.innerHTML = `
+          <div class="criteria-header">
+            <div class="criteria-title">${item.judul}</div>
+            <span class="badge-bobot">${modePenilaian === "kasir" ? "Kasir" : "Softskill"}</span>
+          </div>
+          <div class="criteria-desc">${item.deskripsi}</div>
+          <div class="options">${opsiHTML}</div>
+          <div class="auto-note"><strong>Penjelasan otomatis:</strong> ${noteText}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function pilihSoftskill(id, val) {
+      stateSoftskill[id] = val;
+      renderSoftskill();
+      hitungSemua();
+    }
+
+    function gantiKategori(kategori, btnElement) {
+      kategoriAktif = kategori;
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      if (btnElement) btnElement.classList.add("active");
+      document.getElementById("labelKategori").textContent = labelKategoriMap[kategori];
+      renderHardskill();
+      hitungSemua();
+    }
+
+    function renderHardskill() {
+      const list = dataHardskill[kategoriAktif];
+      const container = document.getElementById("criteriaList");
+      container.innerHTML = "";
+
+      list.forEach(item => {
+        const val = stateHardskill[item.id];
+        const card = document.createElement("div");
+        card.className = "criteria-item";
+
+        const opsiHTML = skalaHardskill.map(op => `
+          <label class="option-label">
+            <input type="radio" name="${item.id}" value="${op.val}" ${val === op.val ? "checked" : ""} onchange="pilihHardskill('${item.id}', ${op.val})">
+            ${op.label}
+          </label>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="criteria-header">
+            <div class="criteria-title">${item.judul}</div>
+            <span class="badge-bobot">Bobot: ${item.bobot}%</span>
+          </div>
+          <div class="criteria-desc">${item.deskripsi}</div>
+          <div class="options">${opsiHTML}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function pilihHardskill(id, val) {
+      stateHardskill[id] = val;
+      hitungSemua();
+    }
+
+    function hitungKategoriHardskill(katKey) {
+      const list = dataHardskill[katKey];
+      let totalBobot = 0;
+      let weightedSum = 0;
+      let terisi = 0;
+      let kurangList = [];
+
+      list.forEach(item => {
+        totalBobot += item.bobot;
+        const val = stateHardskill[item.id];
+        if (val !== undefined) {
+          terisi++;
+          const op = skalaHardskill.find(o => o.val === val);
+          weightedSum += item.bobot * op.faktor;
+          if (val <= 1) kurangList.push(item.judul);
+        }
+      });
+
+      const totalPersen = totalBobot > 0 ? (weightedSum / totalBobot) * 100 : 0;
+      return { totalPersen, terisi, totalItem: list.length, kurangList };
+    }
+
+    function konversiLabelForm(persen) {
+      if (persen >= 90) return "Sangat Baik";
+      if (persen >= 75) return "Baik";
+      if (persen >= 60) return "Cukup";
+      if (persen >= 40) return "Buruk";
+      return "Sangat Buruk";
+    }
+
+    function buatPenjelasanBarang(katKey) {
+      const h = hitungKategoriHardskill(katKey);
+      const nama = labelKategoriMap[katKey];
+      if (h.terisi === 0) {
+        return { skor: "Belum dinilai", penjelasan: `Evaluasi teknis untuk kategori ${nama} belum dilakukan.` };
+      }
+      const label = konversiLabelForm(h.totalPersen);
+      let penjelasan = `Penguasaan teknis ${nama} memperoleh capaian ${h.totalPersen.toFixed(0)}% (${h.terisi}/${h.totalItem} aspek dinilai). `;
+      if (h.kurangList.length > 0) {
+        penjelasan += "Aspek yang memerlukan pendampingan lebih lanjut meliputi: " + h.kurangList.join(", ") + ".";
+      } else {
+        penjelasan += "Peserta memahami dan mampu menerapkan prosedur pengecekan barang jaminan dengan baik.";
+      }
+      return { skor: label, penjelasan };
+    }
+
+    function hitungSemua() {
+      const softList = getActiveSoftskillList();
+      let totalSoftFaktor = 0;
+      softList.forEach(item => {
+        const val = stateSoftskill[item.id];
+        if (val !== undefined) {
+          const op = skalaForm.find(o => o.val === val);
+          totalSoftFaktor += op.faktor;
+        }
+      });
+
+      let skorAkhir = 0;
+      if (modePenilaian === "kasir") {
+        const skorKasir = (totalSoftFaktor / softList.length) * 100;
+        skorAkhir = Math.round(skorKasir);
+        document.getElementById("nilaiSoftskill").textContent = skorKasir.toFixed(1) + " / 100";
+      } else {
+        const skorSoftskill = (totalSoftFaktor / softList.length) * 40;
+        const hAktif = hitungKategoriHardskill(kategoriAktif);
+        const skorTeknis = (hAktif.totalPersen / 100) * 60;
+        skorAkhir = Math.round(skorSoftskill + skorTeknis);
+        document.getElementById("nilaiSoftskill").textContent = skorSoftskill.toFixed(1) + " / 40";
+        document.getElementById("nilaiTeknis").textContent = skorTeknis.toFixed(1) + " / 60";
+      }
+
+      const lulus = skorAkhir >= 75;
+      lastSkorAkhir = skorAkhir;
+      lastLulus = lulus;
+
+      document.getElementById("skorAkhir").textContent = skorAkhir;
+      const elStatus = document.getElementById("statusBadge");
+      elStatus.textContent = lulus ? "LULUS" : "TIDAK LULUS / REMEDIAL";
+      elStatus.className = "status-pill " + (lulus ? "status-pass" : "status-fail");
+
+      updateOutputCopy(skorAkhir, lulus);
+    }
+
+    function getFormData() {
+      return {
+        nama: document.getElementById("namaPeserta").value.trim() || "-",
+        id: document.getElementById("nikPeserta").value.trim() || "-",
+        posisi: document.getElementById("posisiPeserta").value.trim() || "-",
+        cabang: document.getElementById("cabangBatch").value.trim() || "-",
+        pretest: document.getElementById("hasilPretest").value.trim() || "-",
+        postest: document.getElementById("hasilPostest").value.trim() || "-",
+        trainer: document.getElementById("namaTrainer").value.trim() || "-",
+        tanggal: document.getElementById("tanggalAssessment").value.trim() || "-"
+      };
+    }
+
+    function updateOutputCopy(skorAkhir, lulus) {
+      const d = getFormData();
+      const softList = getActiveSoftskillList();
+      const hasilText = lulus ? "LULUS" : "TIDAK LULUS / REMEDIAL";
+      const labelRole = modePenilaian === "kasir" ? "KASIR" : "KARYAWAN CS";
+
+      const garis = "==============================================";
+      let teks = `${garis}\n`;
+      teks += `LAPORAN HASIL ASSESSMENT ${labelRole}\n`;
+      teks += `RAJA GADAI - TRAINING & QUALITY ASSURANCE\n`;
+      teks += `${garis}\n\n`;
+
+      teks += `I. DATA PESERTA & SESI EVALUASI\n`;
+      teks += `Nama               : ${d.nama}\n`;
+      teks += `ID Karyawan        : ${d.id}\n`;
+      teks += `Posisi             : ${d.posisi}\n`;
+      teks += `Cabang             : ${d.cabang}\n`;
+      teks += `Nilai Pretest      : ${d.pretest}\n`;
+      teks += `Nilai Postest      : ${d.postest}\n`;
+      teks += `Nama Trainer       : ${d.trainer}\n`;
+      teks += `Tanggal Assessment : ${d.tanggal}\n`;
+      teks += `Skor Akhir         : ${skorAkhir ?? 0} / 100\n`;
+      teks += `Keputusan          : ${hasilText}\n\n`;
+
+      teks += modePenilaian === "kasir"
+        ? `II. PENILAIAN KASIR & OPERASIONAL\n`
+        : `II. PENILAIAN SOFTSKILL & PENGETAHUAN OPERASIONAL\n`;
+
+      softList.forEach((item, idx) => {
+        const val = stateSoftskill[item.id];
+        const op = val ? skalaForm.find(o => o.val === val) : null;
+        const skorLabel = op ? op.label : "Belum dinilai";
+        const penjelasan = val ? item.template[val] : "Belum ada penilaian.";
+        teks += `${idx + 1}. ${item.judul}\n`;
+        teks += `   Skor       : ${skorLabel}\n`;
+        teks += `   Penjelasan : ${penjelasan}\n\n`;
+      });
+
+      if (modePenilaian === "cs") {
+        teks += `III. PENILAIAN HARDSKILL BARANG JAMINAN\n`;
+        const mappingFormHardskill = [
+          { key: "hp_android", labelForm: "Handphone (Android)" },
+          { key: "iphone", labelForm: "iPhone" },
+          { key: "laptop", labelForm: "Laptop (Windows)" },
+          { key: "macbook", labelForm: "MacBook" },
+          { key: "kamera", labelForm: "Kamera" },
+          { key: "lainnya", labelForm: "Lainnya" }
+        ];
+
+        mappingFormHardskill.forEach((row, idx) => {
+          const res = buatPenjelasanBarang(row.key);
+          teks += `${idx + 1}. ${row.labelForm}\n`;
+          teks += `   Skor       : ${res.skor}\n`;
+          teks += `   Penjelasan : ${res.penjelasan}\n\n`;
+        });
+      }
+
+      teks += `${garis}\n`;
+      document.getElementById("hasilCopy").value = teks;
+    }
+
+    function buatNamaFile(ext) {
+      const namaRaw = document.getElementById("namaPeserta").value.trim() || "Peserta";
+      const tglRaw = document.getElementById("tanggalAssessment").value.trim() || "tanpa-tanggal";
+      const namaClean = namaRaw.replace(/[^a-zA-Z0-9_-]/g, "_");
+      const prefix = modePenilaian === "kasir" ? "Assessment_Kasir" : "Assessment_CS";
+      return `${prefix}_${namaClean}_${tglRaw}.${ext}`;
+    }
+
+    function tampilkanFeedback(pesan) {
+      const fb = document.getElementById("copyFeedback");
+      fb.textContent = pesan;
+      setTimeout(() => { fb.textContent = ""; }, 2800);
+    }
+
+    function copyRingkasan() {
+      const textarea = document.getElementById("hasilCopy");
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        tampilkanFeedback("Ringkasan berhasil disalin!");
+      });
+    }
+
+    function downloadFileTxt() {
+      const teks = document.getElementById("hasilCopy").value;
+      const blob = new Blob([teks], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = buatNamaFile("txt");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      tampilkanFeedback("File TXT berhasil diunduh!");
+    }
+
+    function downloadFileWord() {
+      const d = getFormData();
+      const softList = getActiveSoftskillList();
+      const hasilText = lastLulus ? "LULUS" : "TIDAK LULUS / REMEDIAL";
+      const hasilColor = lastLulus ? "#15803d" : "#b91c1c";
+      const labelRole = modePenilaian === "kasir" ? "KASIR" : "KARYAWAN CS";
+
+      let rowsSoft = "";
+      softList.forEach((item, idx) => {
+        const val = stateSoftskill[item.id];
+        const op = val ? skalaForm.find(o => o.val === val) : null;
+        const skorLabel = op ? op.label : "Belum dinilai";
+        const penjelasan = val ? item.template[val] : "Belum ada penilaian.";
+        rowsSoft += `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td><strong>${item.judul}</strong></td>
+            <td style="text-align:center;">${skorLabel}</td>
+            <td>${penjelasan}</td>
+          </tr>
+        `;
+      });
+
+      let hardSectionHtml = "";
+      if (modePenilaian === "cs") {
+        const mappingFormHardskill = [
+          { key: "hp_android", labelForm: "Handphone (Android)" },
+          { key: "iphone", labelForm: "iPhone" },
+          { key: "laptop", labelForm: "Laptop (Windows)" },
+          { key: "macbook", labelForm: "MacBook" },
+          { key: "kamera", labelForm: "Kamera" },
+          { key: "lainnya", labelForm: "Lainnya" }
+        ];
+
+        let rowsHard = "";
+        mappingFormHardskill.forEach((row, idx) => {
+          const res = buatPenjelasanBarang(row.key);
+          rowsHard += `
+            <tr>
+              <td style="text-align:center;">${idx + 1}</td>
+              <td><strong>${row.labelForm}</strong></td>
+              <td style="text-align:center;">${res.skor}</td>
+              <td>${res.penjelasan}</td>
+            </tr>
+          `;
+        });
+
+        hardSectionHtml = `
+          <h2>III. Penilaian Hardskill Barang Jaminan</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:6%;">No</th>
+                <th style="width:28%;">Kategori Barang</th>
+                <th style="width:16%;">Skor</th>
+                <th style="width:50%;">Penjelasan Evaluasi</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHard}</tbody>
+          </table>
+        `;
+      }
+
+      const htmlDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>Laporan Hasil Assessment ${labelRole}</title>
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b; }
+            h1 { font-size: 16pt; color: #1e3a8a; margin-bottom: 2px; }
+            h2 { font-size: 12pt; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; border-bottom: 2px solid #f59e0b; padding-bottom: 3px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+            th, td { border: 1px solid #cbd5e1; padding: 7px 9px; vertical-align: top; }
+            th { background-color: #1e3a8a; color: #ffffff; font-size: 10pt; }
+            .info td { border: 1px solid #cbd5e1; padding: 6px 8px; }
+            .lbl { background-color: #eff6ff; font-weight: bold; width: 22%; }
+          </style>
+        </head>
+        <body>
+          <h1>LAPORAN HASIL ASSESSMENT ${labelRole}</h1>
+          <p style="margin-top:0; color:#475569;"><strong>RAJA GADAI</strong> &mdash; Training &amp; Quality Assurance</p>
+
+          <h2>I. Data Peserta &amp; Sesi Evaluasi</h2>
+          <table class="info">
+            <tr>
+              <td class="lbl">Nama</td><td>${d.nama}</td>
+              <td class="lbl">Nilai Pretest</td><td>${d.pretest}</td>
+            </tr>
+            <tr>
+              <td class="lbl">ID Karyawan</td><td>${d.id}</td>
+              <td class="lbl">Nilai Postest</td><td>${d.postest}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Posisi</td><td>${d.posisi}</td>
+              <td class="lbl">Nama Trainer</td><td>${d.trainer}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Cabang</td><td>${d.cabang}</td>
+              <td class="lbl">Tanggal Assessment</td><td>${d.tanggal}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Skor Akhir</td><td><strong>${lastSkorAkhir} / 100</strong></td>
+              <td class="lbl">Keputusan</td><td><strong style="color:${hasilColor};">${hasilText}</strong></td>
+            </tr>
+          </table>
+
+          <h2>II. ${modePenilaian === "kasir" ? "Penilaian Kasir & Operasional" : "Penilaian Softskill & Pengetahuan Operasional"}</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:6%;">No</th>
+                <th style="width:28%;">Aspek Penilaian</th>
+                <th style="width:16%;">Skor</th>
+                <th style="width:50%;">Penjelasan Evaluasi</th>
+              </tr>
+            </thead>
+            <tbody>${rowsSoft}</tbody>
+          </table>
+          ${hardSectionHtml}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = buatNamaFile("doc");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      tampilkanFeedback("File Word (.doc) berhasil diunduh!");
+    }
+
+    function resetPenilaian() {
+      stateSoftskill = {};
+      stateHardskill = {};
+      ["namaPeserta", "nikPeserta", "posisiPeserta", "cabangBatch", "hasilPretest", "hasilPostest", "namaTrainer", "tanggalAssessment"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      renderSoftskill();
+      renderHardskill();
+      hitungSemua();
+    }
+  </script>
+</body>
+</html>
