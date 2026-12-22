@@ -4,143 +4,185 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAJA GADAI - Training & QA | Sistem Evaluasi & Form Assessment</title>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --rg-blue: #1d4ed8;
-      --rg-blue-dark: #1e3a8a;
-      --rg-navy: #0f172a;
-      --rg-gold: #f59e0b;
-      --rg-gold-soft: #fef3c7;
-      --rg-bg: #eef2ff;
-      --rg-card: rgba(255, 255, 255, 0.92);
-      --rg-surface: #f4f7ff;
-      --rg-border: rgba(30, 58, 138, 0.14);
-      --rg-text: #1e293b;
-      --rg-muted: #64748b;
+      --rg-purple: #5b21b6;
+      --rg-purple-mid: #7c3aed;
+      --rg-purple-light: #a78bfa;
+      --rg-green: #059669;
+      --rg-green-bright: #10b981;
+      --rg-green-soft: #d1fae5;
+      --rg-bg: #f4f2f9;
+      --rg-surface: #ffffff;
+      --rg-surface-2: #f8f7fc;
+      --rg-border: #e5e0f2;
+      --rg-text: #18142c;
+      --rg-muted: #645d80;
+      --rg-input: #faf9fe;
+      --rg-shadow: 0 12px 32px rgba(45, 21, 97, 0.07);
+      --rg-pill: #f1eefb;
+      --rg-warn: #d97706;
+      --rg-danger: #dc2626;
+    }
+
+    body.dark-mode {
+      --rg-bg: #0b0914;
+      --rg-surface: #141122;
+      --rg-surface-2: #1b172e;
+      --rg-border: rgba(167, 139, 250, 0.18);
+      --rg-text: #f4f2fa;
+      --rg-muted: #a29bbf;
+      --rg-input: #100d1c;
+      --rg-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+      --rg-pill: #231e3d;
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 24px;
+      padding: 20px;
       color: var(--rg-text);
       background-color: var(--rg-bg);
       background-image:
-        radial-gradient(circle at 10% 6%, rgba(245, 158, 11, 0.24), transparent 36%),
-        radial-gradient(circle at 90% 10%, rgba(29, 78, 216, 0.25), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(30, 58, 138, 0.14), transparent 45%),
-        linear-gradient(135deg, rgba(30, 58, 138, 0.045) 25%, transparent 25%),
-        linear-gradient(225deg, rgba(245, 158, 11, 0.05) 25%, transparent 25%),
-        linear-gradient(45deg, rgba(30, 58, 138, 0.045) 25%, transparent 25%),
-        linear-gradient(315deg, rgba(245, 158, 11, 0.05) 25%, #eef2ff 25%);
-      background-position: 0 0, 0 0, 0 0, 24px 0, 24px 0, 0 0, 0 0;
-      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px, 48px 48px, 48px 48px;
+        radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.14), transparent 36%),
+        radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.14), transparent 36%);
       min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app-shell {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
     }
 
+    /* TOPBAR ENTERPRISE */
     .rg-header {
-      background: linear-gradient(120deg, #0f172a 0%, var(--rg-blue-dark) 48%, var(--rg-blue) 100%);
+      background: linear-gradient(115deg, #1b0f3a 0%, #4c1d95 45%, #065f46 88%, #059669 100%);
       color: #ffffff;
       border-radius: 20px;
-      padding: 24px 28px;
+      padding: 20px 26px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
-      border-bottom: 4px solid var(--rg-gold);
       margin-bottom: 22px;
+      box-shadow: 0 16px 36px rgba(34, 15, 78, 0.24);
+      border-bottom: 3px solid #34d399;
       flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #06281e;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
     }
 
     .rg-header h1 {
       margin: 0;
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.2px;
     }
 
     .rg-header p {
-      margin: 5px 0 0 0;
-      font-size: 14px;
-      color: #dbeafe;
+      margin: 3px 0 0 0;
+      font-size: 13px;
+      color: #d1fae5;
+      opacity: 0.92;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
-    .badge-enterprise {
-      background: linear-gradient(135deg, #fbbf24 0%, var(--rg-gold) 100%);
-      color: var(--rg-navy);
-      font-weight: 800;
-      font-size: 12px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      letter-spacing: 0.6px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-    }
-
     .badge-mode {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fef3c7;
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(167, 139, 250, 0.22);
+      color: #f3e8ff;
+      border: 1px solid rgba(196, 181, 253, 0.45);
       font-weight: 800;
-      font-size: 12px;
-      padding: 8px 14px;
+      font-size: 11.5px;
+      padding: 6px 13px;
       border-radius: 999px;
+      letter-spacing: 0.4px;
     }
 
-    .btn-logout {
-      background: rgba(255, 255, 255, 0.14);
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* LOGIN */
     .login-wrapper {
-      max-width: 440px;
-      margin: 48px auto;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #f8faff 100%);
-      border-radius: 20px;
-      padding: 32px 30px;
+      max-width: 430px;
+      margin: 56px auto;
+      background: var(--rg-surface);
+      border-radius: 22px;
+      padding: 34px 30px;
       border: 1px solid var(--rg-border);
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
-      border-top: 5px solid var(--rg-gold);
+      box-shadow: var(--rg-shadow);
+      position: relative;
+      overflow: hidden;
     }
 
-    .login-brand {
+    .login-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--rg-purple) 0%, var(--rg-green-bright) 100%);
+    }
+
+    .login-eyebrow {
       display: inline-block;
-      background: linear-gradient(90deg, #eff6ff 0%, #fef3c7 100%);
-      color: var(--rg-blue-dark);
-      border: 1px solid #bfdbfe;
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 12px;
+      letter-spacing: 0.6px;
+      padding: 4px 11px;
       border-radius: 999px;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.12), rgba(16, 185, 129, 0.14));
+      color: var(--rg-purple-mid);
       margin-bottom: 12px;
     }
 
     .login-wrapper h2 {
       margin: 0 0 6px 0;
-      color: var(--rg-blue-dark);
       font-size: 22px;
+      font-weight: 800;
     }
 
     .login-wrapper .sub {
@@ -150,19 +192,21 @@
     }
 
     .login-error {
-      background: #fef2f2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
+      background: rgba(220, 38, 38, 0.1);
+      color: var(--rg-danger);
+      border: 1px solid rgba(220, 38, 38, 0.3);
       padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
       margin-bottom: 14px;
       display: none;
     }
 
+    /* LAYOUT */
     .main-grid {
       display: grid;
-      grid-template-columns: 1fr 395px;
+      grid-template-columns: 1fr 410px;
       gap: 22px;
       align-items: start;
     }
@@ -174,12 +218,11 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #f5f8ff 100%);
-      backdrop-filter: blur(8px);
-      border-radius: 18px;
+      background: var(--rg-surface);
+      border-radius: 20px;
       padding: 22px;
-      box-shadow: 0 10px 26px rgba(30, 58, 138, 0.08);
       border: 1px solid var(--rg-border);
+      box-shadow: var(--rg-shadow);
       position: relative;
       overflow: hidden;
     }
@@ -187,19 +230,18 @@
     .card::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--rg-blue-dark) 0%, var(--rg-blue) 60%, var(--rg-gold) 100%);
+      top: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--rg-purple) 0%, var(--rg-purple-mid) 50%, var(--rg-green-bright) 100%);
     }
 
     h2.section-title {
-      font-size: 18px;
-      color: var(--rg-blue-dark);
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--rg-text);
       margin: 0 0 16px 0;
       padding-bottom: 12px;
-      border-bottom: 2px solid rgba(29, 78, 216, 0.12);
+      border-bottom: 1px solid var(--rg-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -209,45 +251,44 @@
 
     .section-tag {
       font-size: 11px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
-      color: #78350f;
-      border: 1px solid #f59e0b66;
-      padding: 4px 12px;
+      font-weight: 700;
+      background: var(--rg-pill);
+      color: var(--rg-purple-mid);
+      border: 1px solid var(--rg-border);
+      padding: 4px 11px;
       border-radius: 999px;
+    }
+
+    body.dark-mode .section-tag {
+      color: #c4b5fd;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 13px;
     }
 
-    .input-group {
-      margin-bottom: 14px;
-    }
-
-    .form-grid .input-group {
-      margin-bottom: 0;
-    }
+    .input-group { margin-bottom: 13px; }
+    .form-grid .input-group { margin-bottom: 0; }
 
     .input-group label {
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: #1e3a8a;
-      margin-bottom: 6px;
+      color: var(--rg-muted);
+      margin-bottom: 5px;
     }
 
     .input-group input,
     .input-group select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #c7d2fe;
-      border-radius: 10px;
+      padding: 10.5px 12px;
+      border: 1px solid var(--rg-border);
+      border-radius: 11px;
       font-size: 13px;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--rg-input);
       color: var(--rg-text);
       transition: all 0.15s ease;
     }
@@ -256,108 +297,106 @@
     .input-group select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--rg-blue);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+      border-color: var(--rg-purple-mid);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
     }
 
+    /* TABS */
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tab-btn {
-      padding: 9px 14px;
-      border: 1px solid #c7d2fe;
-      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
-      color: var(--rg-blue-dark);
+      padding: 8px 14px;
+      border: 1px solid var(--rg-border);
+      background: var(--rg-pill);
+      color: var(--rg-text);
       border-radius: 10px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .tab-btn:hover {
-      background: #dbeafe;
-      border-color: var(--rg-blue);
+      border-color: var(--rg-green-bright);
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--rg-blue-dark) 0%, var(--rg-blue) 100%);
+      background: linear-gradient(135deg, var(--rg-purple) 0%, var(--rg-green) 100%);
       color: #ffffff;
-      border-color: var(--rg-blue-dark);
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(91, 33, 182, 0.24);
     }
 
+    /* CRITERIA CARDS */
     .criteria-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .criteria-item {
-      border: 1px solid rgba(29, 78, 216, 0.16);
+      border: 1px solid var(--rg-border);
       border-radius: 14px;
-      padding: 15px 18px;
-      background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.05);
+      padding: 15px 17px;
+      background: var(--rg-surface-2);
     }
 
     .criteria-item.softskill {
-      background: linear-gradient(135deg, #f8faff 0%, #eef4ff 65%, #fffbeb 100%);
-      border-left: 5px solid var(--rg-blue-dark);
+      border-left: 4px solid var(--rg-purple-mid);
     }
 
     .criteria-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
     }
 
     .criteria-title {
       font-size: 14px;
       font-weight: 800;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      color: var(--rg-text);
     }
 
     .badge-bobot {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      color: var(--rg-blue-dark);
-      border: 1px solid #93c5fd;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--rg-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+
+    body.dark-mode .badge-bobot {
+      color: #6ee7b7;
     }
 
     .criteria-desc {
       font-size: 12px;
       color: var(--rg-muted);
-      margin: 5px 0 11px 0;
+      margin: 4px 0 11px 0;
     }
 
     .options {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .option-label {
       display: flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 7px 12px;
+      border: 1px solid var(--rg-border);
+      background: var(--rg-surface);
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -367,115 +406,253 @@
     }
 
     .option-label:hover {
-      border-color: var(--rg-blue);
-      background: #eff6ff;
+      border-color: var(--rg-green-bright);
     }
 
     .option-label input[type="radio"] {
-      accent-color: var(--rg-blue-dark);
+      accent-color: var(--rg-green);
       cursor: pointer;
     }
 
     .auto-note {
-      margin-top: 11px;
-      padding: 10px 13px;
-      background: linear-gradient(90deg, rgba(239, 246, 255, 0.95) 0%, rgba(254, 243, 199, 0.55) 100%);
-      border: 1px solid rgba(29, 78, 216, 0.2);
-      border-left: 3px solid var(--rg-gold);
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.07), rgba(16, 185, 129, 0.08));
+      border-left: 3px solid var(--rg-green-bright);
       border-radius: 10px;
       font-size: 12px;
-      line-height: 1.55;
-      color: #1e3a8a;
+      line-height: 1.5;
+      color: var(--rg-text);
     }
 
+    /* SIDEBAR & MODERN SCORE DASHBOARD */
     .sidebar {
       position: sticky;
-      top: 20px;
+      top: 18px;
     }
 
-    .score-box {
-      border: 1px solid rgba(245, 158, 11, 0.45);
+    .gauge-panel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
       border-radius: 16px;
-      padding: 18px;
-      text-align: center;
+      border: 1px solid var(--rg-border);
+      background: linear-gradient(135deg, rgba(91, 33, 182, 0.09) 0%, rgba(16, 185, 129, 0.1) 100%);
       margin-bottom: 14px;
-      background: linear-gradient(160deg, #eff6ff 0%, #ffffff 55%, #fef3c7 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    .score-label {
-      font-size: 12px;
+    .gauge-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    #gaugeCanvas {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-num {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--rg-text);
+    }
+
+    .gauge-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--rg-muted);
+      margin-top: 2px;
+    }
+
+    .gauge-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gauge-title {
+      font-size: 11px;
       font-weight: 800;
-      color: var(--rg-blue-dark);
       letter-spacing: 0.6px;
-    }
-
-    .score-value {
-      font-size: 48px;
-      font-weight: 800;
-      color: var(--rg-blue-dark);
-      line-height: 1.1;
-      margin: 4px 0 10px 0;
+      color: var(--rg-muted);
+      margin-bottom: 6px;
     }
 
     .status-pill {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
+      margin-bottom: 6px;
     }
 
-    .status-fail { background: #fee2e2; color: #b91c1c; }
-    .status-pass { background: #dcfce7; color: #15803d; }
+    .status-fail { background: rgba(220, 38, 38, 0.15); color: #ef4444; }
+    .status-pass { background: rgba(16, 185, 129, 0.18); color: #059669; }
+    body.dark-mode .status-pass { color: #34d399; }
+
+    .gauge-hint {
+      font-size: 11.5px;
+      color: var(--rg-muted);
+      line-height: 1.35;
+    }
+
+    .radar-panel {
+      border: 1px solid var(--rg-border);
+      border-radius: 16px;
+      padding: 14px 12px 12px;
+      background: var(--rg-surface-2);
+      margin-bottom: 14px;
+    }
+
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+
+    .radar-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rg-text);
+    }
+
+    .radar-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--rg-muted);
+    }
+
+    .dot-score, .dot-pass {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .dot-score { background: linear-gradient(135deg, #7c3aed, #10b981); }
+    .dot-pass { border: 1.5px dashed #ef4444; background: transparent; }
+
+    .radar-wrap {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+    }
+
+    #radarChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* MINI PROGRESS BREAKDOWN */
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 12px 0 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rg-border);
+    }
+
+    .bd-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .bd-label {
+      font-weight: 700;
+      color: var(--rg-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bd-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--rg-pill);
+      overflow: hidden;
+    }
+
+    .bd-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bd-val {
+      text-align: right;
+      font-weight: 800;
+      font-size: 11px;
+      color: var(--rg-text);
+    }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      padding: 8px 0;
-      border-bottom: 1px dashed rgba(30, 58, 138, 0.14);
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--rg-border);
       gap: 10px;
     }
 
-    .copy-box {
-      margin-top: 14px;
-    }
-
+    .copy-box { margin-top: 12px; }
     .copy-box label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--rg-blue-dark);
-      margin-bottom: 6px;
+      color: var(--rg-muted);
+      margin-bottom: 5px;
     }
 
     #hasilCopy {
-      height: 290px;
+      height: 190px;
       font-family: Consolas, Monaco, monospace;
-      font-size: 11.5px;
-      line-height: 1.5;
+      font-size: 11px;
+      line-height: 1.45;
       resize: vertical;
-      background: linear-gradient(180deg, #f8faff 0%, #eef2ff 100%);
-      border-color: #bfdbfe;
+      background: var(--rg-input);
     }
 
     .btn-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
       margin-top: 8px;
     }
 
     .btn-primary,
-    .btn-gold,
-    .btn-secondary,
-    .btn-success {
+    .btn-emerald,
+    .btn-danger,
+    .btn-secondary {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 10px;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       border: none;
       cursor: pointer;
       margin-top: 8px;
@@ -483,26 +660,40 @@
     }
 
     .btn-primary:hover,
-    .btn-gold:hover,
-    .btn-secondary:hover,
-    .btn-success:hover {
-      filter: brightness(0.96);
+    .btn-emerald:hover,
+    .btn-danger:hover,
+    .btn-secondary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
     }
 
-    .btn-row .btn-primary,
-    .btn-row .btn-success,
+    .btn-row .btn-emerald,
+    .btn-row .btn-danger,
     .btn-row .btn-secondary {
       margin-top: 0;
     }
 
-    .btn-primary { background: linear-gradient(135deg, var(--rg-blue-dark) 0%, var(--rg-blue) 100%); color: #ffffff; }
-    .btn-gold { background: linear-gradient(135deg, #fbbf24 0%, var(--rg-gold) 100%); color: var(--rg-navy); }
-    .btn-success { background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); color: #ffffff; }
-    .btn-secondary { background: #e2e8f0; color: var(--rg-text); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rg-purple) 0%, var(--rg-purple-mid) 100%);
+      color: #ffffff;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--rg-green) 0%, var(--rg-green-bright) 100%);
+      color: #05251b;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #9d174d 0%, #be185d 100%);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--rg-pill);
+      color: var(--rg-text);
+      border: 1px solid var(--rg-border);
+    }
 
     .copy-feedback {
       font-size: 12px;
-      color: #15803d;
+      color: var(--rg-green-bright);
       font-weight: 700;
       text-align: center;
       margin-top: 6px;
@@ -511,36 +702,38 @@
 
     .hidden { display: none !important; }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1024px) {
       .main-grid, .form-grid {
         grid-template-columns: 1fr;
       }
       .sidebar { position: static; }
     }
 
-    @media print {
-      body { background: #ffffff; padding: 0; }
-      .tabs, .btn-primary, .btn-gold, .btn-secondary, .btn-success, .btn-logout, .copy-box, .btn-row { display: none; }
-      .main-grid { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .btn-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="rg-header">
-      <div>
-        <h1>RAJA GADAI - TRAINING &amp; QA</h1>
-        <p id="headerSubtitle">Sistem Evaluasi &amp; Sertifikasi Kompetensi Customer Service / Kasir</p>
+      <div class="brand-group">
+        <div class="brand-logo">RG</div>
+        <div>
+          <h1>RAJA GADAI &mdash; TRAINING &amp; QA</h1>
+          <p id="headerSubtitle">Sistem Evaluasi &amp; Sertifikasi Kompetensi Customer Service / Kasir</p>
+        </div>
       </div>
       <div class="header-actions">
         <span class="badge-mode hidden" id="badgeMode">MODE: CS</span>
-        <span class="badge-enterprise">ENTERPRISE ASSESSMENT</span>
-        <button type="button" class="btn-logout hidden" id="btnLogout" onclick="logoutSistem()">Keluar</button>
+        <button type="button" class="btn-ghost" id="btnTheme" onclick="toggleDarkMode()">Dark Mode</button>
+        <button type="button" class="btn-ghost hidden" id="btnLogout" onclick="logoutSistem()">Keluar</button>
       </div>
     </header>
 
     <section class="login-wrapper" id="loginSection">
-      <span class="login-brand">PORTAL INTERNAL RAJA GADAI</span>
+      <span class="login-eyebrow">PORTAL INTERNAL RAJA GADAI</span>
       <h2>Login Penilai / Trainer</h2>
       <p class="sub">Pilih jenis penilaian dan masuk untuk mengakses formulir evaluasi.</p>
 
@@ -636,10 +829,35 @@
       <aside class="card sidebar">
         <h2 class="section-title">Hasil Evaluasi Real-Time</h2>
 
-        <div class="score-box">
-          <div class="score-label">SKOR AKHIR KESELURUHAN</div>
-          <div class="score-value" id="skorAkhir">0</div>
-          <div class="status-pill status-fail" id="statusBadge">TIDAK LULUS / REMEDIAL</div>
+        <!-- MODERN GAUGE SKOR -->
+        <div class="gauge-panel">
+          <div class="gauge-wrap">
+            <canvas id="gaugeCanvas" width="92" height="92"></canvas>
+            <div class="gauge-center">
+              <span class="gauge-num" id="skorAkhir">0</span>
+              <span class="gauge-sub">/ 100</span>
+            </div>
+          </div>
+          <div class="gauge-info">
+            <div class="gauge-title">SKOR AKHIR KESELURUHAN</div>
+            <div class="status-pill status-fail" id="statusBadge">TIDAK LULUS / REMEDIAL</div>
+            <div class="gauge-hint" id="gaugeHint">Target kelulusan minimal <strong>75</strong> poin.</div>
+          </div>
+        </div>
+
+        <!-- MODERN RADAR + BREAKDOWN -->
+        <div class="radar-panel">
+          <div class="radar-header">
+            <span class="radar-title">Peta Kompetensi</span>
+            <div class="radar-legend">
+              <span><i class="dot-score"></i>Skor</span>
+              <span><i class="dot-pass"></i>Batas 75%</span>
+            </div>
+          </div>
+          <div class="radar-wrap">
+            <canvas id="radarChart" width="310" height="310"></canvas>
+          </div>
+          <div class="breakdown-list" id="breakdownList"></div>
         </div>
 
         <div class="summary-row" id="rowKategoriAktif">
@@ -660,13 +878,13 @@
           <textarea id="hasilCopy" readonly></textarea>
         </div>
 
-        <button type="button" class="btn-gold" onclick="copyRingkasan()">Copy Hasil Penilaian</button>
+        <button type="button" class="btn-primary" onclick="copyRingkasan()">Copy Hasil Penilaian</button>
         <div class="btn-row">
-          <button type="button" class="btn-success" onclick="downloadFileWord()">Download Word (.doc)</button>
-          <button type="button" class="btn-secondary" onclick="downloadFileTxt()">Download TXT (.txt)</button>
+          <button type="button" class="btn-emerald" onclick="downloadFileWord()">Word (.doc)</button>
+          <button type="button" class="btn-danger" onclick="downloadFilePdf()">PDF (.pdf)</button>
+          <button type="button" class="btn-secondary" onclick="downloadFileTxt()">TXT (.txt)</button>
         </div>
         <div class="copy-feedback" id="copyFeedback"></div>
-        <button type="button" class="btn-primary" onclick="window.print()">Cetak Berita Acara / PDF</button>
         <button type="button" class="btn-secondary" onclick="resetPenilaian()">Reset Penilaian</button>
       </aside>
     </main>
@@ -932,6 +1150,12 @@
     let lastSkorAkhir = 0;
     let lastLulus = false;
 
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle("dark-mode");
+      document.getElementById("btnTheme").textContent = isDark ? "Light Mode" : "Dark Mode";
+      hitungSemua();
+    }
+
     function getActiveSoftskillList() {
       return modePenilaian === "kasir" ? dataSoftskillKasir : dataSoftskillCS;
     }
@@ -969,7 +1193,7 @@
       const pass = document.getElementById("loginPass").value.trim();
       const errEl = document.getElementById("loginError");
 
-      if (user === "trainer.rg" && pass === "rajagadai2026") {
+      if (user === "trainer.rg" && pass === "rajagadai2010") {
         modePenilaian = mode;
         errEl.style.display = "none";
         document.getElementById("loginSection").classList.add("hidden");
@@ -1119,6 +1343,232 @@
       return { skor: label, penjelasan };
     }
 
+    function getRadarAxesData(softList, skorSoftPersen, hAktif) {
+      if (modePenilaian === "kasir") {
+        const labelPendek = {
+          ks_attitude: "Attitude",
+          ks_grooming: "Grooming",
+          ks_service: "Service",
+          ks_complain: "Complain",
+          ks_tugas: "Tugas/FPT",
+          ks_sop: "SOP",
+          ks_sistem: "Sistem",
+          ks_ketelitian: "Ketelitian"
+        };
+        return softList.map(item => {
+          const val = stateSoftskill[item.id];
+          const op = val ? skalaForm.find(o => o.val === val) : null;
+          return {
+            label: labelPendek[item.id] || item.judul.split(" ")[0],
+            value: op ? Math.round(op.faktor * 100) : 0
+          };
+        });
+      }
+
+      const labelPendekCS = {
+        ss_attitude: "Attitude",
+        ss_grooming: "Grooming",
+        ss_service: "Service",
+        ss_handling: "Handling",
+        ss_tugas: "FPT/Admin",
+        ss_sop: "SOP"
+      };
+      const axes = softList.map(item => {
+        const val = stateSoftskill[item.id];
+        const op = val ? skalaForm.find(o => o.val === val) : null;
+        return {
+          label: labelPendekCS[item.id] || item.judul.split(" ")[0],
+          value: op ? Math.round(op.faktor * 100) : 0
+        };
+      });
+      axes.push({
+        label: "Hardskill",
+        value: Math.round(hAktif ? hAktif.totalPersen : skorSoftPersen)
+      });
+      return axes;
+    }
+
+    function drawGauge(skor) {
+      const canvas = document.getElementById("gaugeCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size / 2 - 9;
+      const isDark = document.body.classList.contains("dark-mode");
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Track background
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = isDark ? "rgba(255,255,255,0.1)" : "rgba(91,33,182,0.12)";
+      ctx.lineWidth = 9;
+      ctx.stroke();
+
+      // Progress arc
+      const pct = Math.max(0, Math.min(100, skor)) / 100;
+      const start = -Math.PI / 2;
+      const end = start + Math.PI * 2 * pct;
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      if (skor >= 75) {
+        grad.addColorStop(0, "#7c3aed");
+        grad.addColorStop(1, "#10b981");
+      } else if (skor >= 50) {
+        grad.addColorStop(0, "#7c3aed");
+        grad.addColorStop(1, "#f59e0b");
+      } else {
+        grad.addColorStop(0, "#be185d");
+        grad.addColorStop(1, "#ef4444");
+      }
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, start, end);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 9;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    function drawRadarChart(axes) {
+      const canvas = document.getElementById("radarChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size * 0.31;
+      const n = axes.length;
+      const isDark = document.body.classList.contains("dark-mode");
+
+      ctx.clearRect(0, 0, size, size);
+
+      const gridColor = isDark ? "rgba(196, 181, 253, 0.16)" : "rgba(91, 33, 182, 0.13)";
+      const axisColor = isDark ? "rgba(196, 181, 253, 0.22)" : "rgba(91, 33, 182, 0.16)";
+      const textColor = isDark ? "#f3f1ff" : "#1e1638";
+      const valColor = isDark ? "#6ee7b7" : "#059669";
+
+      // Web levels
+      for (let level = 1; level <= 4; level++) {
+        const r = (radius * level) / 4;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = level === 4 ? 1.4 : 1;
+        ctx.stroke();
+      }
+
+      // Axes lines
+      for (let i = 0; i < n; i++) {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + radius * Math.cos(angle), cy + radius * Math.sin(angle));
+        ctx.strokeStyle = axisColor;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Dashed passing threshold (75%)
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      const rPass = radius * 0.75;
+      for (let i = 0; i < n; i++) {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const x = cx + rPass * Math.cos(angle);
+        const y = cy + rPass * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.6)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+
+      // Score polygon
+      ctx.beginPath();
+      axes.forEach((ax, i) => {
+        const pct = Math.max(0, Math.min(100, ax.value)) / 100;
+        const r = radius * pct;
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+      grad.addColorStop(0, "rgba(124, 58, 237, 0.36)");
+      grad.addColorStop(1, "rgba(16, 185, 129, 0.38)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Dots & labels with value
+      axes.forEach((ax, i) => {
+        const pct = Math.max(0, Math.min(100, ax.value)) / 100;
+        const r = radius * pct;
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = ax.value >= 75 ? "#10b981" : "#7c3aed";
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        const labelR = radius + 27;
+        const lx = cx + labelR * Math.cos(angle);
+        const ly = cy + labelR * Math.sin(angle);
+        ctx.textAlign = Math.abs(Math.cos(angle)) < 0.25 ? "center" : Math.cos(angle) > 0 ? "left" : "right";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = textColor;
+        ctx.font = "700 10.5px 'Inter', 'Segoe UI', sans-serif";
+        ctx.fillText(ax.label, lx, ly - 6);
+
+        ctx.fillStyle = valColor;
+        ctx.font = "800 10px 'Inter', 'Segoe UI', sans-serif";
+        ctx.fillText(`${ax.value}%`, lx, ly + 7);
+      });
+    }
+
+    function renderBreakdownBars(axes) {
+      const wrap = document.getElementById("breakdownList");
+      if (!wrap) return;
+      wrap.innerHTML = axes.map(ax => {
+        const color = ax.value >= 75
+          ? "linear-gradient(90deg, #7c3aed, #10b981)"
+          : ax.value >= 50
+            ? "linear-gradient(90deg, #7c3aed, #f59e0b)"
+            : "linear-gradient(90deg, #be185d, #ef4444)";
+        return `
+          <div class="bd-row">
+            <span class="bd-label">${ax.label}</span>
+            <div class="bd-track"><div class="bd-fill" style="width:${ax.value}%; background:${color};"></div></div>
+            <span class="bd-val">${ax.value}%</span>
+          </div>
+        `;
+      }).join("");
+    }
+
     function hitungSemua() {
       const softList = getActiveSoftskillList();
       let totalSoftFaktor = 0;
@@ -1130,14 +1580,16 @@
         }
       });
 
+      const skorSoftPersen = (totalSoftFaktor / softList.length) * 100;
       let skorAkhir = 0;
+      let hAktif = null;
+
       if (modePenilaian === "kasir") {
-        const skorKasir = (totalSoftFaktor / softList.length) * 100;
-        skorAkhir = Math.round(skorKasir);
-        document.getElementById("nilaiSoftskill").textContent = skorKasir.toFixed(1) + " / 100";
+        skorAkhir = Math.round(skorSoftPersen);
+        document.getElementById("nilaiSoftskill").textContent = skorSoftPersen.toFixed(1) + " / 100";
       } else {
         const skorSoftskill = (totalSoftFaktor / softList.length) * 40;
-        const hAktif = hitungKategoriHardskill(kategoriAktif);
+        hAktif = hitungKategoriHardskill(kategoriAktif);
         const skorTeknis = (hAktif.totalPersen / 100) * 60;
         skorAkhir = Math.round(skorSoftskill + skorTeknis);
         document.getElementById("nilaiSoftskill").textContent = skorSoftskill.toFixed(1) + " / 40";
@@ -1152,7 +1604,14 @@
       const elStatus = document.getElementById("statusBadge");
       elStatus.textContent = lulus ? "LULUS" : "TIDAK LULUS / REMEDIAL";
       elStatus.className = "status-pill " + (lulus ? "status-pass" : "status-fail");
+      document.getElementById("gaugeHint").innerHTML = lulus
+        ? "Memenuhi standar kelulusan <strong>&ge; 75</strong> poin."
+        : `Kurang <strong>${75 - skorAkhir}</strong> poin dari batas lulus (75).`;
 
+      const axes = getRadarAxesData(softList, skorSoftPersen, hAktif);
+      drawGauge(skorAkhir);
+      drawRadarChart(axes);
+      renderBreakdownBars(axes);
       updateOutputCopy(skorAkhir, lulus);
     }
 
@@ -1266,11 +1725,51 @@
       tampilkanFeedback("File TXT berhasil diunduh!");
     }
 
+    function downloadFilePdf() {
+      const teks = document.getElementById("hasilCopy").value;
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        downloadFileTxt();
+        tampilkanFeedback("Library PDF tidak termuat; disimpan sebagai TXT.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+      const marginX = 42;
+      const marginY = 48;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const maxWidth = pageWidth - marginX * 2;
+      const lineHeight = 14;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+
+      let y = marginY;
+      const paragraphs = teks.split("\n");
+
+      paragraphs.forEach(para => {
+        const wrapped = doc.splitTextToSize(para || " ", maxWidth);
+        wrapped.forEach(line => {
+          if (y + lineHeight > pageHeight - marginY) {
+            doc.addPage();
+            y = marginY;
+          }
+          doc.text(line, marginX, y);
+          y += lineHeight;
+        });
+      });
+
+      doc.save(buatNamaFile("pdf"));
+      tampilkanFeedback("File PDF berhasil diunduh!");
+    }
+
     function downloadFileWord() {
       const d = getFormData();
       const softList = getActiveSoftskillList();
       const hasilText = lastLulus ? "LULUS" : "TIDAK LULUS / REMEDIAL";
-      const hasilColor = lastLulus ? "#15803d" : "#b91c1c";
+      const hasilColor = lastLulus ? "#059669" : "#b91c1c";
       const labelRole = modePenilaian === "kasir" ? "KASIR" : "KARYAWAN CS";
 
       let rowsSoft = "";
@@ -1338,13 +1837,13 @@
           <title>Laporan Hasil Assessment ${labelRole}</title>
           <style>
             body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b; }
-            h1 { font-size: 16pt; color: #1e3a8a; margin-bottom: 2px; }
-            h2 { font-size: 12pt; color: #1e3a8a; margin-top: 18px; margin-bottom: 6px; border-bottom: 2px solid #f59e0b; padding-bottom: 3px; }
+            h1 { font-size: 16pt; color: #4c1d95; margin-bottom: 2px; }
+            h2 { font-size: 12pt; color: #4c1d95; margin-top: 18px; margin-bottom: 6px; border-bottom: 2px solid #059669; padding-bottom: 3px; }
             table { width: 100%; border-collapse: collapse; margin-top: 6px; }
             th, td { border: 1px solid #cbd5e1; padding: 7px 9px; vertical-align: top; }
-            th { background-color: #1e3a8a; color: #ffffff; font-size: 10pt; }
+            th { background-color: #4c1d95; color: #ffffff; font-size: 10pt; }
             .info td { border: 1px solid #cbd5e1; padding: 6px 8px; }
-            .lbl { background-color: #eff6ff; font-weight: bold; width: 22%; }
+            .lbl { background-color: #ede9fe; font-weight: bold; width: 22%; }
           </style>
         </head>
         <body>
