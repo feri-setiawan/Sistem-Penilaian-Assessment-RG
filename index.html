@@ -56,7 +56,7 @@
     }
 
     .app-shell {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
     }
 
@@ -70,7 +70,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       box-shadow: 0 16px 36px rgba(34, 15, 78, 0.24);
       border-bottom: 3px solid #34d399;
       flex-wrap: wrap;
@@ -144,6 +144,51 @@
 
     .btn-ghost:hover {
       background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* PAGE NAV */
+    .page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--rg-border);
+      background: var(--rg-surface);
+      color: var(--rg-text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--rg-shadow);
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--rg-purple) 0%, var(--rg-green) 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .history-count-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--rg-surface);
+      border: 1px solid var(--rg-border);
+      color: var(--rg-muted);
     }
 
     /* LOGIN */
@@ -564,7 +609,6 @@
       display: block;
     }
 
-    /* MINI PROGRESS BREAKDOWN */
     .breakdown-list {
       display: flex;
       flex-direction: column;
@@ -700,18 +744,142 @@
       min-height: 16px;
     }
 
+    /* RIWAYAT / DATABASE PAGE */
+    .history-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .history-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .history-filters input,
+    .history-filters select {
+      padding: 9px 12px;
+      border: 1px solid var(--rg-border);
+      border-radius: 10px;
+      background: var(--rg-input);
+      color: var(--rg-text);
+      font-size: 12.5px;
+      min-width: 170px;
+    }
+
+    .history-actions-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--rg-border);
+      background: var(--rg-pill);
+      color: var(--rg-text);
+      cursor: pointer;
+    }
+
+    .btn-mini.accent {
+      background: linear-gradient(135deg, var(--rg-purple) 0%, var(--rg-green) 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-mini.danger {
+      background: rgba(220, 38, 38, 0.14);
+      color: #ef4444;
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      border: 1px solid var(--rg-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: var(--rg-surface-2);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rg-muted);
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--rg-text);
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rg-border);
+      border-radius: 14px;
+    }
+
+    table.db-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--rg-surface);
+    }
+
+    table.db-table th,
+    table.db-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rg-border);
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    table.db-table th {
+      background: var(--rg-surface-2);
+      color: var(--rg-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    table.db-table tr.summary-row-db td {
+      background: var(--rg-surface-2);
+      font-weight: 800;
+    }
+
+    .delta-pos { color: #059669; font-weight: 800; }
+    .delta-neg { color: #dc2626; font-weight: 800; }
+
     .hidden { display: none !important; }
 
     @media (max-width: 1024px) {
-      .main-grid, .form-grid {
-        grid-template-columns: 1fr;
+      .main-grid, .form-grid, .kpi-strip {
+        grid-template-columns: 1fr 1fr;
       }
+      .main-grid { grid-template-columns: 1fr; }
       .sidebar { position: static; }
     }
 
     @media (max-width: 520px) {
       body { padding: 12px; }
-      .btn-row { grid-template-columns: 1fr; }
+      .form-grid, .kpi-strip, .btn-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -759,138 +927,234 @@
       </form>
     </section>
 
-    <main class="main-grid hidden" id="appSection">
-      <div class="left-stack">
-        <section class="card">
-          <h2 class="section-title">1. Informasi Peserta &amp; Sesi Uji</h2>
-          <div class="form-grid">
-            <div class="input-group">
-              <label for="namaPeserta">Nama</label>
-              <input type="text" id="namaPeserta" placeholder="Nama lengkap karyawan" oninput="hitungSemua()" />
-            </div>
-            <div class="input-group">
-              <label for="nikPeserta">ID</label>
-              <input type="text" id="nikPeserta" placeholder="ID / NIK karyawan" oninput="hitungSemua()" />
-            </div>
-            <div class="input-group">
-              <label for="posisiPeserta">Posisi</label>
-              <input type="text" id="posisiPeserta" placeholder="Customer Service / Kasir" oninput="hitungSemua()" />
-            </div>
-            <div class="input-group">
-              <label for="cabangBatch">Cabang</label>
-              <input type="text" id="cabangBatch" placeholder="Nama cabang" oninput="hitungSemua()" />
-            </div>
-            <div class="input-group">
-              <label for="hasilPretest">Hasil Pretest</label>
-              <input type="number" id="hasilPretest" placeholder="0 - 100" oninput="hitungSemua()" />
-            </div>
-            <div class="input-group">
-              <label for="hasilPostest">Hasil Postest</label>
-              <input type="number" id="hasilPostest" placeholder="0 - 100" oninput="hitungSemua()" />
-            </div>
-            <div class="input-group">
-              <label for="namaTrainer">Nama Trainer</label>
-              <input type="text" id="namaTrainer" placeholder="Nama trainer" oninput="hitungSemua()" />
-            </div>
-            <div class="input-group">
-              <label for="tanggalAssessment">Tanggal Assessment</label>
-              <input type="date" id="tanggalAssessment" oninput="hitungSemua()" />
-            </div>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2 class="section-title">
-            <span id="softskillSectionTitle">2. Penilaian Softskill &amp; Pengetahuan Operasional</span>
-            <span class="section-tag" id="softskillSectionTag">Sesuai Form Assessment CS</span>
-          </h2>
-          <div class="criteria-list" id="softskillList"></div>
-        </section>
-
-        <section class="card" id="hardskillSection">
-          <h2 class="section-title">
-            3. Modul Uji Teknis Barang Jaminan (Hardskill)
-            <span class="section-tag">Ceklisan Terpisah per Barang</span>
-          </h2>
-
-          <div class="tabs" id="categoryTabs">
-            <button type="button" class="tab-btn active" onclick="gantiKategori('hp_android', this)">HP Android</button>
-            <button type="button" class="tab-btn" onclick="gantiKategori('iphone', this)">iPhone</button>
-            <button type="button" class="tab-btn" onclick="gantiKategori('laptop', this)">Laptop Windows</button>
-            <button type="button" class="tab-btn" onclick="gantiKategori('macbook', this)">MacBook</button>
-            <button type="button" class="tab-btn" onclick="gantiKategori('kamera', this)">Kamera</button>
-            <button type="button" class="tab-btn" onclick="gantiKategori('lainnya', this)">Lainnya</button>
-          </div>
-
-          <div class="criteria-list" id="criteriaList"></div>
-        </section>
+    <div id="portalSection" class="hidden">
+      <div class="page-nav">
+        <div class="nav-tabs">
+          <button type="button" class="nav-btn active" id="navForm" onclick="gantiHalaman('form')">Form Evaluasi</button>
+          <button type="button" class="nav-btn" id="navHistory" onclick="gantiHalaman('history')">Riwayat &amp; Perbandingan</button>
+        </div>
+        <span class="history-count-pill" id="historyCountPill">0 data tersimpan</span>
       </div>
 
-      <aside class="card sidebar">
-        <h2 class="section-title">Hasil Evaluasi Real-Time</h2>
+      <!-- HALAMAN 1: FORM EVALUASI -->
+      <main class="main-grid" id="appSection">
+        <div class="left-stack">
+          <section class="card">
+            <h2 class="section-title">1. Informasi Peserta &amp; Sesi Uji</h2>
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="namaPeserta">Nama</label>
+                <input type="text" id="namaPeserta" placeholder="Nama lengkap karyawan" oninput="hitungSemua()" />
+              </div>
+              <div class="input-group">
+                <label for="nikPeserta">ID</label>
+                <input type="text" id="nikPeserta" placeholder="ID / NIK karyawan" oninput="hitungSemua()" />
+              </div>
+              <div class="input-group">
+                <label for="posisiPeserta">Posisi</label>
+                <input type="text" id="posisiPeserta" placeholder="Customer Service / Kasir" oninput="hitungSemua()" />
+              </div>
+              <div class="input-group">
+                <label for="cabangBatch">Cabang</label>
+                <input type="text" id="cabangBatch" placeholder="Nama cabang" oninput="hitungSemua()" />
+              </div>
+              <div class="input-group">
+                <label for="hasilPretest">Hasil Pretest</label>
+                <input type="number" id="hasilPretest" placeholder="0 - 100" oninput="hitungSemua()" />
+              </div>
+              <div class="input-group">
+                <label for="hasilPostest">Hasil Postest</label>
+                <input type="number" id="hasilPostest" placeholder="0 - 100" oninput="hitungSemua()" />
+              </div>
+              <div class="input-group">
+                <label for="namaTrainer">Nama Trainer</label>
+                <input type="text" id="namaTrainer" placeholder="Nama trainer" oninput="hitungSemua()" />
+              </div>
+              <div class="input-group">
+                <label for="tanggalAssessment">Tanggal Assessment</label>
+                <input type="date" id="tanggalAssessment" oninput="hitungSemua()" />
+              </div>
+            </div>
+          </section>
 
-        <!-- MODERN GAUGE SKOR -->
-        <div class="gauge-panel">
-          <div class="gauge-wrap">
-            <canvas id="gaugeCanvas" width="92" height="92"></canvas>
-            <div class="gauge-center">
-              <span class="gauge-num" id="skorAkhir">0</span>
-              <span class="gauge-sub">/ 100</span>
+          <section class="card">
+            <h2 class="section-title">
+              <span id="softskillSectionTitle">2. Penilaian Softskill &amp; Pengetahuan Operasional</span>
+              <span class="section-tag" id="softskillSectionTag">Sesuai Form Assessment CS</span>
+            </h2>
+            <div class="criteria-list" id="softskillList"></div>
+          </section>
+
+          <section class="card" id="hardskillSection">
+            <h2 class="section-title">
+              3. Modul Uji Teknis Barang Jaminan (Hardskill)
+              <span class="section-tag">Ceklisan Terpisah per Barang</span>
+            </h2>
+
+            <div class="tabs" id="categoryTabs">
+              <button type="button" class="tab-btn active" onclick="gantiKategori('hp_android', this)">HP Android</button>
+              <button type="button" class="tab-btn" onclick="gantiKategori('iphone', this)">iPhone</button>
+              <button type="button" class="tab-btn" onclick="gantiKategori('laptop', this)">Laptop Windows</button>
+              <button type="button" class="tab-btn" onclick="gantiKategori('macbook', this)">MacBook</button>
+              <button type="button" class="tab-btn" onclick="gantiKategori('kamera', this)">Kamera</button>
+              <button type="button" class="tab-btn" onclick="gantiKategori('lainnya', this)">Lainnya</button>
+            </div>
+
+            <div class="criteria-list" id="criteriaList"></div>
+          </section>
+        </div>
+
+        <aside class="card sidebar">
+          <h2 class="section-title">Hasil Evaluasi Real-Time</h2>
+
+          <div class="gauge-panel">
+            <div class="gauge-wrap">
+              <canvas id="gaugeCanvas" width="92" height="92"></canvas>
+              <div class="gauge-center">
+                <span class="gauge-num" id="skorAkhir">0</span>
+                <span class="gauge-sub">/ 100</span>
+              </div>
+            </div>
+            <div class="gauge-info">
+              <div class="gauge-title">SKOR AKHIR KESELURUHAN</div>
+              <div class="status-pill status-fail" id="statusBadge">TIDAK LULUS / REMEDIAL</div>
+              <div class="gauge-hint" id="gaugeHint">Target kelulusan minimal <strong>75</strong> poin.</div>
             </div>
           </div>
-          <div class="gauge-info">
-            <div class="gauge-title">SKOR AKHIR KESELURUHAN</div>
-            <div class="status-pill status-fail" id="statusBadge">TIDAK LULUS / REMEDIAL</div>
-            <div class="gauge-hint" id="gaugeHint">Target kelulusan minimal <strong>75</strong> poin.</div>
-          </div>
-        </div>
 
-        <!-- MODERN RADAR + BREAKDOWN -->
-        <div class="radar-panel">
-          <div class="radar-header">
-            <span class="radar-title">Peta Kompetensi</span>
-            <div class="radar-legend">
-              <span><i class="dot-score"></i>Skor</span>
-              <span><i class="dot-pass"></i>Batas 75%</span>
+          <div class="radar-panel">
+            <div class="radar-header">
+              <span class="radar-title">Peta Kompetensi</span>
+              <div class="radar-legend">
+                <span><i class="dot-score"></i>Skor</span>
+                <span><i class="dot-pass"></i>Batas 75%</span>
+              </div>
+            </div>
+            <div class="radar-wrap">
+              <canvas id="radarChart" width="310" height="310"></canvas>
+            </div>
+            <div class="breakdown-list" id="breakdownList"></div>
+          </div>
+
+          <div class="summary-row" id="rowKategoriAktif">
+            <span>Kategori Aktif:</span>
+            <strong id="labelKategori">HP Android</strong>
+          </div>
+          <div class="summary-row">
+            <span id="labelBobotSoftskill">Softskill (40%):</span>
+            <strong id="nilaiSoftskill">0.0 / 40</strong>
+          </div>
+          <div class="summary-row" id="rowBobotTeknis">
+            <span>Teknis Hardskill (60%):</span>
+            <strong id="nilaiTeknis">0.0 / 60</strong>
+          </div>
+
+          <div class="copy-box">
+            <label for="hasilCopy">Ringkasan &amp; Penjelasan (Siap Salin / Download)</label>
+            <textarea id="hasilCopy" readonly></textarea>
+          </div>
+
+          <button type="button" class="btn-emerald" onclick="simpanKeRiwayat()">Simpan ke Riwayat / Database</button>
+          <button type="button" class="btn-primary" onclick="copyRingkasan()">Copy Hasil Penilaian</button>
+          <div class="btn-row">
+            <button type="button" class="btn-emerald" onclick="downloadFileWord()">Word (.doc)</button>
+            <button type="button" class="btn-danger" onclick="downloadFilePdf()">PDF (.pdf)</button>
+            <button type="button" class="btn-secondary" onclick="downloadFileTxt()">TXT (.txt)</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback"></div>
+          <button type="button" class="btn-secondary" onclick="resetPenilaian()">Reset Penilaian</button>
+        </aside>
+      </main>
+
+      <!-- HALAMAN 2: RIWAYAT / DATABASE & PERBANDINGAN SEMUA KARYAWAN -->
+      <section class="left-stack hidden" id="historySection">
+        <div class="card">
+          <h2 class="section-title">
+            <span>Database Riwayat Peserta</span>
+            <span class="section-tag">Semua Karyawan Langsung Terlihat</span>
+          </h2>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-label">Total Karyawan (Filter)</div>
+              <div class="kpi-val" id="kpiTotal">0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Rata-Rata Skor Akhir</div>
+              <div class="kpi-val" id="kpiAvg">0.0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Skor Tertinggi</div>
+              <div class="kpi-val" id="kpiMax">0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Persentase Lulus</div>
+              <div class="kpi-val" id="kpiPassRate">0%</div>
             </div>
           </div>
-          <div class="radar-wrap">
-            <canvas id="radarChart" width="310" height="310"></canvas>
+
+          <div class="history-toolbar">
+            <div class="history-filters">
+              <input type="text" id="searchHistory" placeholder="Cari nama, ID, atau cabang..." oninput="renderHistoryTable()" />
+              <select id="filterModeHistory" onchange="renderHistoryTable()">
+                <option value="all">Semua Mode</option>
+                <option value="cs">CS</option>
+                <option value="kasir">Kasir</option>
+              </select>
+              <select id="sortHistory" onchange="renderHistoryTable()">
+                <option value="newest">Urutkan: Terbaru</option>
+                <option value="score_desc">Skor Tertinggi</option>
+                <option value="score_asc">Skor Terendah</option>
+                <option value="name_asc">Nama (A-Z)</option>
+              </select>
+            </div>
+            <div class="history-actions-top">
+              <button type="button" class="btn-mini" onclick="pilihSemuaFiltered()">Pilih Semua</button>
+              <button type="button" class="btn-mini" onclick="bersihkanPilihan()">Bersihkan Centang</button>
+              <button type="button" class="btn-mini accent" onclick="toggleCompareScope()">Mode: <span id="compareScopeLabel">Semua Filter</span></button>
+              <button type="button" class="btn-mini" onclick="exportHistoryCsv()">Export CSV</button>
+              <button type="button" class="btn-mini danger" onclick="hapusSemuaRiwayat()">Hapus Semua</button>
+            </div>
           </div>
-          <div class="breakdown-list" id="breakdownList"></div>
+
+          <div class="table-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Centang</th>
+                  <th>Rank</th>
+                  <th>Tanggal</th>
+                  <th>Nama</th>
+                  <th>ID</th>
+                  <th>Cabang</th>
+                  <th>Mode</th>
+                  <th>Pretest</th>
+                  <th>Postest</th>
+                  <th>Skor Akhir</th>
+                  <th>Selisih Avg</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="summary-row" id="rowKategoriAktif">
-          <span>Kategori Aktif:</span>
-          <strong id="labelKategori">HP Android</strong>
+        <div class="card" id="comparePanel">
+          <h2 class="section-title">
+            <span>Tabel Perbandingan Langsung Semua Karyawan</span>
+            <span class="section-tag" id="compareTag">Otomatis dari data aktif</span>
+          </h2>
+          <div class="table-wrap" id="compareContent"></div>
         </div>
-        <div class="summary-row">
-          <span id="labelBobotSoftskill">Softskill (40%):</span>
-          <strong id="nilaiSoftskill">0.0 / 40</strong>
-        </div>
-        <div class="summary-row" id="rowBobotTeknis">
-          <span>Teknis Hardskill (60%):</span>
-          <strong id="nilaiTeknis">0.0 / 60</strong>
-        </div>
-
-        <div class="copy-box">
-          <label for="hasilCopy">Ringkasan &amp; Penjelasan (Siap Salin / Download)</label>
-          <textarea id="hasilCopy" readonly></textarea>
-        </div>
-
-        <button type="button" class="btn-primary" onclick="copyRingkasan()">Copy Hasil Penilaian</button>
-        <div class="btn-row">
-          <button type="button" class="btn-emerald" onclick="downloadFileWord()">Word (.doc)</button>
-          <button type="button" class="btn-danger" onclick="downloadFilePdf()">PDF (.pdf)</button>
-          <button type="button" class="btn-secondary" onclick="downloadFileTxt()">TXT (.txt)</button>
-        </div>
-        <div class="copy-feedback" id="copyFeedback"></div>
-        <button type="button" class="btn-secondary" onclick="resetPenilaian()">Reset Penilaian</button>
-      </aside>
-    </main>
+      </section>
+    </div>
   </div>
 
   <script>
+    const STORAGE_KEY = "rg_assessment_history_v1";
+
     const skalaForm = [
       { val: 1, label: "Sangat Buruk", faktor: 0.2 },
       { val: 2, label: "Buruk", faktor: 0.4 },
@@ -1149,11 +1413,42 @@
     let stateHardskill = {};
     let lastSkorAkhir = 0;
     let lastLulus = false;
+    let selectedIds = [];
+    let compareOnlyChecked = false;
 
     function toggleDarkMode() {
       const isDark = document.body.classList.toggle("dark-mode");
       document.getElementById("btnTheme").textContent = isDark ? "Light Mode" : "Dark Mode";
       hitungSemua();
+    }
+
+    function gantiHalaman(page) {
+      const isHistory = page === "history";
+      document.getElementById("appSection").classList.toggle("hidden", isHistory);
+      document.getElementById("historySection").classList.toggle("hidden", !isHistory);
+      document.getElementById("navForm").classList.toggle("active", !isHistory);
+      document.getElementById("navHistory").classList.toggle("active", isHistory);
+      if (isHistory) renderHistoryTable();
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateHistoryCountBadge();
+    }
+
+    function updateHistoryCountBadge() {
+      const count = loadHistory().length;
+      document.getElementById("historyCountPill").textContent = `${count} data tersimpan`;
     }
 
     function getActiveSoftskillList() {
@@ -1197,11 +1492,13 @@
         modePenilaian = mode;
         errEl.style.display = "none";
         document.getElementById("loginSection").classList.add("hidden");
-        document.getElementById("appSection").classList.remove("hidden");
+        document.getElementById("portalSection").classList.remove("hidden");
         document.getElementById("btnLogout").classList.remove("hidden");
         applyModeUI();
         renderSoftskill();
         renderHardskill();
+        updateHistoryCountBadge();
+        gantiHalaman("form");
         hitungSemua();
       } else {
         errEl.style.display = "block";
@@ -1209,7 +1506,7 @@
     }
 
     function logoutSistem() {
-      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("portalSection").classList.add("hidden");
       document.getElementById("btnLogout").classList.add("hidden");
       document.getElementById("badgeMode").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
@@ -1330,20 +1627,53 @@
     function buatPenjelasanBarang(katKey) {
       const h = hitungKategoriHardskill(katKey);
       const nama = labelKategoriMap[katKey];
+
       if (h.terisi === 0) {
-        return { skor: "Belum dinilai", penjelasan: `Evaluasi teknis untuk kategori ${nama} belum dilakukan.` };
+        return {
+          skor: "Belum dinilai",
+          penjelasan: `Evaluasi teknis untuk kategori ${nama} belum dilaksanakan, sehingga tingkat penguasaan pemeriksaan unit belum dapat disimpulkan.`
+        };
       }
+
       const label = konversiLabelForm(h.totalPersen);
-      let penjelasan = `Penguasaan teknis ${nama} memperoleh capaian ${h.totalPersen.toFixed(0)}% (${h.terisi}/${h.totalItem} aspek dinilai). `;
+      const itemKurang = h.kurangList.join(", ");
+
       if (h.kurangList.length > 0) {
-        penjelasan += "Aspek yang memerlukan pendampingan lebih lanjut meliputi: " + h.kurangList.join(", ") + ".";
-      } else {
-        penjelasan += "Peserta memahami dan mampu menerapkan prosedur pengecekan barang jaminan dengan baik.";
+        const adaPembanding = h.totalItem > h.kurangList.length;
+        const bagianLain = adaPembanding
+          ? ", sementara untuk aspek pengecekan lainnya sudah cukup baik dan sesuai alur"
+          : "";
+        const penutup = h.terisi < h.totalItem
+          ? " Perlu dilengkapi sisa pengecekan dan ditinjau ulang sebelum bertugas."
+          : " Perlu latihan tambahan pada bagian tersebut agar hasilnya lebih konsisten.";
+
+        return {
+          skor: label,
+          penjelasan: `Dalam pengecekan ${nama}, peserta masih kurang memahami ${itemKurang}${bagianLain}.${penutup}`
+        };
       }
-      return { skor: label, penjelasan };
+
+      if (h.terisi < h.totalItem) {
+        return {
+          skor: label,
+          penjelasan: `Pengecekan ${nama} sejauh ini berjalan cukup baik dan terarah. Perlu penyelesaian seluruh kriteria pemeriksaan agar penilaian kompetensi dapat ditetapkan secara menyeluruh.`
+        };
+      }
+
+      if (h.totalPersen >= 85) {
+        return {
+          skor: label,
+          penjelasan: `Pengecekan ${nama} sudah sangat baik, runtut, dan teliti, sehingga mampu mengidentifikasi kondisi maupun potensi risiko unit dengan optimal.`
+        };
+      }
+
+      return {
+        skor: label,
+        penjelasan: `Pengecekan ${nama} sudah cukup baik dan memenuhi alur dasar pemeriksaan. Pertahankan konsistensi ketelitian pada detail unit sebelum finalisasi taksiran.`
+      };
     }
 
-    function getRadarAxesData(softList, skorSoftPersen, hAktif) {
+    function getRadarAxesData(softList, skorSoftPersen, hAktif, overrideHard = null) {
       if (modePenilaian === "kasir") {
         const labelPendek = {
           ks_attitude: "Attitude",
@@ -1383,7 +1713,7 @@
       });
       axes.push({
         label: "Hardskill",
-        value: Math.round(hAktif ? hAktif.totalPersen : skorSoftPersen)
+        value: Math.round(overrideHard !== null ? overrideHard : (hAktif ? hAktif.totalPersen : skorSoftPersen))
       });
       return axes;
     }
@@ -1400,14 +1730,12 @@
 
       ctx.clearRect(0, 0, size, size);
 
-      // Track background
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.strokeStyle = isDark ? "rgba(255,255,255,0.1)" : "rgba(91,33,182,0.12)";
       ctx.lineWidth = 9;
       ctx.stroke();
 
-      // Progress arc
       const pct = Math.max(0, Math.min(100, skor)) / 100;
       const start = -Math.PI / 2;
       const end = start + Math.PI * 2 * pct;
@@ -1449,7 +1777,6 @@
       const textColor = isDark ? "#f3f1ff" : "#1e1638";
       const valColor = isDark ? "#6ee7b7" : "#059669";
 
-      // Web levels
       for (let level = 1; level <= 4; level++) {
         const r = (radius * level) / 4;
         ctx.beginPath();
@@ -1466,7 +1793,6 @@
         ctx.stroke();
       }
 
-      // Axes lines
       for (let i = 0; i < n; i++) {
         const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
         ctx.beginPath();
@@ -1477,7 +1803,6 @@
         ctx.stroke();
       }
 
-      // Dashed passing threshold (75%)
       ctx.save();
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -1495,7 +1820,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Score polygon
       ctx.beginPath();
       axes.forEach((ax, i) => {
         const pct = Math.max(0, Math.min(100, ax.value)) / 100;
@@ -1518,7 +1842,6 @@
       ctx.lineWidth = 2.4;
       ctx.stroke();
 
-      // Dots & labels with value
       axes.forEach((ax, i) => {
         const pct = Math.max(0, Math.min(100, ax.value)) / 100;
         const r = radius * pct;
@@ -1626,6 +1949,271 @@
         trainer: document.getElementById("namaTrainer").value.trim() || "-",
         tanggal: document.getElementById("tanggalAssessment").value.trim() || "-"
       };
+    }
+
+    function simpanKeRiwayat() {
+      const d = getFormData();
+      const softList = getActiveSoftskillList();
+      const axes = getRadarAxesData(softList, 0, modePenilaian === "cs" ? hitungKategoriHardskill(kategoriAktif) : null);
+      const aspectScores = {};
+      axes.forEach(ax => { aspectScores[ax.label] = ax.value; });
+
+      const record = {
+        uid: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        savedAt: new Date().toISOString(),
+        mode: modePenilaian,
+        kategoriAktif,
+        form: d,
+        skorAkhir: lastSkorAkhir,
+        lulus: lastLulus,
+        aspectScores,
+        stateSoftskill: { ...stateSoftskill },
+        stateHardskill: { ...stateHardskill }
+      };
+
+      const list = loadHistory();
+      list.unshift(record);
+      saveHistory(list);
+      tampilkanFeedback("Tersimpan ke Riwayat / Database!");
+    }
+
+    function getFilteredSortedHistory() {
+      const q = (document.getElementById("searchHistory").value || "").toLowerCase().trim();
+      const modeFilter = document.getElementById("filterModeHistory").value;
+      const sortBy = document.getElementById("sortHistory").value;
+
+      const list = loadHistory().filter(item => {
+        const matchMode = modeFilter === "all" || item.mode === modeFilter;
+        const text = `${item.form.nama} ${item.form.id} ${item.form.cabang}`.toLowerCase();
+        return matchMode && (!q || text.includes(q));
+      });
+
+      if (sortBy === "score_desc") list.sort((a, b) => b.skorAkhir - a.skorAkhir);
+      else if (sortBy === "score_asc") list.sort((a, b) => a.skorAkhir - b.skorAkhir);
+      else if (sortBy === "name_asc") list.sort((a, b) => a.form.nama.localeCompare(b.form.nama, "id"));
+
+      return list;
+    }
+
+    function renderHistoryTable() {
+      const list = getFilteredSortedHistory();
+      const tbody = document.getElementById("historyTableBody");
+
+      const total = list.length;
+      const avg = total ? list.reduce((s, r) => s + Number(r.skorAkhir || 0), 0) / total : 0;
+      const max = total ? Math.max(...list.map(r => Number(r.skorAkhir || 0))) : 0;
+      const passCount = list.filter(r => r.lulus).length;
+      const passRate = total ? Math.round((passCount / total) * 100) : 0;
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiAvg").textContent = avg.toFixed(1);
+      document.getElementById("kpiMax").textContent = max;
+      document.getElementById("kpiPassRate").textContent = `${passRate}%`;
+
+      if (total === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; color:var(--rg-muted); padding:20px;">Belum ada data riwayat yang sesuai.</td></tr>`;
+        renderCompareAllTable([]);
+        return;
+      }
+
+      const ranked = [...list].sort((a, b) => b.skorAkhir - a.skorAkhir);
+      const rankMap = {};
+      ranked.forEach((r, idx) => { rankMap[r.uid] = idx + 1; });
+
+      tbody.innerHTML = list.map(item => {
+        const checked = selectedIds.includes(item.uid) ? "checked" : "";
+        const pillClass = item.lulus ? "status-pass" : "status-fail";
+        const statusLabel = item.lulus ? "LULUS" : "REMEDIAL";
+        const diffAvg = Math.round(item.skorAkhir - avg);
+        const diffHtml = diffAvg > 0
+          ? `<span class="delta-pos">+${diffAvg}</span>`
+          : diffAvg < 0
+            ? `<span class="delta-neg">${diffAvg}</span>`
+            : "0";
+
+        return `
+          <tr>
+            <td><input type="checkbox" ${checked} onchange="toggleSelect('${item.uid}', this.checked)" /></td>
+            <td><strong>#${rankMap[item.uid]}</strong></td>
+            <td>${item.form.tanggal}</td>
+            <td><strong>${item.form.nama}</strong></td>
+            <td>${item.form.id}</td>
+            <td>${item.form.cabang}</td>
+            <td>${item.mode.toUpperCase()}</td>
+            <td>${item.form.pretest}</td>
+            <td>${item.form.postest}</td>
+            <td><strong>${item.skorAkhir}</strong></td>
+            <td>${diffHtml}</td>
+            <td><span class="status-pill ${pillClass}" style="margin:0; padding:3px 9px; font-size:10.5px;">${statusLabel}</span></td>
+            <td>
+              <button type="button" class="btn-mini" onclick="muatKeForm('${item.uid}')">Muat</button>
+              <button type="button" class="btn-mini danger" onclick="hapusRiwayat('${item.uid}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const scopeList = compareOnlyChecked
+        ? list.filter(r => selectedIds.includes(r.uid))
+        : list;
+      renderCompareAllTable(scopeList.length ? scopeList : list);
+    }
+
+    function toggleSelect(uid, isChecked) {
+      if (isChecked) {
+        if (!selectedIds.includes(uid)) selectedIds.push(uid);
+      } else {
+        selectedIds = selectedIds.filter(x => x !== uid);
+      }
+      renderHistoryTable();
+    }
+
+    function pilihSemuaFiltered() {
+      const list = getFilteredSortedHistory();
+      selectedIds = Array.from(new Set([...selectedIds, ...list.map(r => r.uid)]));
+      renderHistoryTable();
+    }
+
+    function bersihkanPilihan() {
+      selectedIds = [];
+      compareOnlyChecked = false;
+      document.getElementById("compareScopeLabel").textContent = "Semua Filter";
+      renderHistoryTable();
+    }
+
+    function toggleCompareScope() {
+      compareOnlyChecked = !compareOnlyChecked;
+      document.getElementById("compareScopeLabel").textContent = compareOnlyChecked ? "Yang Dicentang" : "Semua Filter";
+      renderHistoryTable();
+    }
+
+    function renderCompareAllTable(rows) {
+      const tag = document.getElementById("compareTag");
+      const wrap = document.getElementById("compareContent");
+
+      if (!rows || rows.length === 0) {
+        tag.textContent = "0 karyawan";
+        wrap.innerHTML = `<p style="margin:14px; color:var(--rg-muted); font-size:13px;">Belum ada data karyawan untuk dibandingkan.</p>`;
+        return;
+      }
+
+      tag.textContent = `${rows.length} karyawan (${compareOnlyChecked ? "centang" : "semua filter"})`;
+
+      const aspectKeys = Array.from(new Set(rows.flatMap(r => Object.keys(r.aspectScores || {}))));
+      const avgOf = (arr) => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) : "-";
+
+      const preVals = rows.map(r => parseFloat(r.form.pretest)).filter(n => !Number.isNaN(n));
+      const postVals = rows.map(r => parseFloat(r.form.postest)).filter(n => !Number.isNaN(n));
+      const finalVals = rows.map(r => Number(r.skorAkhir || 0));
+
+      const thAspects = aspectKeys.map(k => `<th>${k}</th>`).join("");
+      const bodyRows = rows.map(r => {
+        const tdAspects = aspectKeys.map(k => `<td>${r.aspectScores?.[k] ?? 0}%</td>`).join("");
+        return `
+          <tr>
+            <td><strong>${r.form.nama}</strong></td>
+            <td>${r.form.cabang}</td>
+            <td>${r.mode.toUpperCase()}</td>
+            <td>${r.form.pretest}</td>
+            <td>${r.form.postest}</td>
+            <td><strong>${r.skorAkhir}</strong></td>
+            <td>${r.lulus ? "LULUS" : "REMEDIAL"}</td>
+            ${tdAspects}
+          </tr>
+        `;
+      }).join("");
+
+      const avgAspects = aspectKeys.map(k => {
+        const vals = rows.map(r => Number(r.aspectScores?.[k] ?? 0));
+        return `<td>${avgOf(vals)}%</td>`;
+      }).join("");
+
+      wrap.innerHTML = `
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Cabang</th>
+              <th>Mode</th>
+              <th>Pretest</th>
+              <th>Postest</th>
+              <th>Skor Akhir</th>
+              <th>Status</th>
+              ${thAspects}
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows}
+            <tr class="summary-row-db">
+              <td colspan="3">Rata-Rata (${rows.length} karyawan)</td>
+              <td>${avgOf(preVals)}</td>
+              <td>${avgOf(postVals)}</td>
+              <td>${avgOf(finalVals)}</td>
+              <td>-</td>
+              ${avgAspects}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function muatKeForm(uid) {
+      const item = loadHistory().find(r => r.uid === uid);
+      if (!item) return;
+      modePenilaian = item.mode;
+      kategoriAktif = item.kategoriAktif || "hp_android";
+      stateSoftskill = { ...(item.stateSoftskill || {}) };
+      stateHardskill = { ...(item.stateHardskill || {}) };
+
+      document.getElementById("namaPeserta").value = item.form.nama === "-" ? "" : item.form.nama;
+      document.getElementById("nikPeserta").value = item.form.id === "-" ? "" : item.form.id;
+      document.getElementById("posisiPeserta").value = item.form.posisi === "-" ? "" : item.form.posisi;
+      document.getElementById("cabangBatch").value = item.form.cabang === "-" ? "" : item.form.cabang;
+      document.getElementById("hasilPretest").value = item.form.pretest === "-" ? "" : item.form.pretest;
+      document.getElementById("hasilPostest").value = item.form.postest === "-" ? "" : item.form.postest;
+      document.getElementById("namaTrainer").value = item.form.trainer === "-" ? "" : item.form.trainer;
+      document.getElementById("tanggalAssessment").value = item.form.tanggal === "-" ? "" : item.form.tanggal;
+
+      applyModeUI();
+      renderSoftskill();
+      renderHardskill();
+      hitungSemua();
+      gantiHalaman("form");
+      tampilkanFeedback(`Data ${item.form.nama} dimuat ke form.`);
+    }
+
+    function hapusRiwayat(uid) {
+      const next = loadHistory().filter(r => r.uid !== uid);
+      selectedIds = selectedIds.filter(x => x !== uid);
+      saveHistory(next);
+      renderHistoryTable();
+    }
+
+    function hapusSemuaRiwayat() {
+      if (!confirm("Hapus seluruh riwayat peserta di browser ini?")) return;
+      selectedIds = [];
+      saveHistory([]);
+      renderHistoryTable();
+    }
+
+    function exportHistoryCsv() {
+      const list = getFilteredSortedHistory();
+      if (!list.length) return;
+      const header = ["Tanggal", "Nama", "ID", "Cabang", "Mode", "Pretest", "Postest", "SkorAkhir", "Status", "Trainer"];
+      const rows = list.map(r => [
+        r.form.tanggal, r.form.nama, r.form.id, r.form.cabang, r.mode.toUpperCase(),
+        r.form.pretest, r.form.postest, r.skorAkhir, r.lulus ? "LULUS" : "REMEDIAL", r.form.trainer
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      const csv = [header.join(","), ...rows].join("\n");
+      const blob = new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Riwayat_Assessment_RG.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     function updateOutputCopy(skorAkhir, lulus) {
@@ -1914,5 +2502,11 @@
       hitungSemua();
     }
   </script>
+
+  <ElicitationsGroup message="Pengembangan berikutnya untuk rekap semua karyawan:">
+    <Elicitation label="Tambahkan highlight warna sel terendah" query="Highlight warna merah muda pada nilai aspek terendah di tabel perbandingan semua karyawan." />
+    <Elicitation label="Tambahkan rekap rata-rata per cabang" query="Tambahkan tabel ringkasan rata-rata skor dan persentase kelulusan per cabang di halaman Riwayat & Perbandingan." />
+    <Elicitation label="Export tabel perbandingan ke Excel/CSV" query="Sertakan semua kolom aspek kompetensi saat Export CSV dari tabel perbandingan karyawan." />
+  </ElicitationsGroup>
 </body>
 </html>
