@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAJA GADAI - Training & QA | Sistem Evaluasi & Form Assessment</title>
+  <link rel="icon" type="image/jpeg" href="./logo-rg.jpg" />
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <style>
@@ -83,19 +84,24 @@
     }
 
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 13px;
-      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-      color: #06281e;
-      font-weight: 900;
-      font-size: 18px;
+      background: transparent;
+      overflow: hidden;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: -0.5px;
       box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
       flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .rg-header h1 {
@@ -880,7 +886,9 @@
   <div class="app-shell">
     <header class="rg-header">
       <div class="brand-group">
-        <div class="brand-logo">RG</div>
+        <div class="brand-logo">
+          <img src="./logo-rg.jpg" alt="Logo RAJA GADAI" />
+        </div>
         <div>
           <h1>RAJA GADAI &mdash; TRAINING &amp; QA</h1>
           <p id="headerSubtitle">Sistem Evaluasi &amp; Sertifikasi Kompetensi Customer Service / Kasir</p>
@@ -960,7 +968,7 @@
               </div>
               <div class="input-group">
                 <label for="namaTrainer">Nama Trainer</label>
-                <input type="text" id="namaTrainer" placeholder="Feri Setiawan" oninput="hitungSemua()" />
+                <input type="text" id="namaTrainer" placeholder="Nama trainer" oninput="hitungSemua()" />
               </div>
               <div class="input-group">
                 <label for="tanggalAssessment">Tanggal Assessment</label>
@@ -2231,7 +2239,7 @@
       teks += `Cabang             : ${d.cabang}\n`;
       teks += `Nilai Pretest      : ${d.pretest}\n`;
       teks += `Nilai Postest      : ${d.postest}\n`;
-      teks += `Nama Trainer       : ${d.trainer !== "-" ? d.trainer : "Feri Setiawan"}\n`;
+      teks += `Nama Trainer       : ${d.trainer}\n`;
       teks += `Tanggal Assessment : ${d.tanggal}\n`;
       teks += `Skor Akhir         : ${skorAkhir ?? 0} / 100\n`;
       teks += `Keputusan          : ${hasilText}\n\n`;
@@ -2369,8 +2377,8 @@
     function buildDocxReplacements() {
       const d = getFormData();
       const isKasir = modePenilaian === "kasir";
-      const trainer = d.trainer !== "-" ? d.trainer : "Feri Setiawan";
-      const nama = d.nama !== "-" ? d.nama : "-";
+      const trainer = d.trainer;
+      const nama = d.nama;
 
       const hp = buatPenjelasanBarang("hp_android");
       const laptop = buatPenjelasanBarang("laptop");
@@ -2390,7 +2398,7 @@
         "{{TANGGAL}}": d.tanggal,
         "{{SKOR_AKHIR}}": String(lastSkorAkhir ?? 0),
         "{{HASIL}}": lastLulus ? "LULUS" : "TIDAK LULUS",
-        "{{TTD_TRAINER}}": trainer,
+        "{{TTD_TRAINER}}": trainer !== "-" ? trainer : "________________",
         "{{TTD_ATASAN}}": "________________",
         "{{TTD_PESERTA}}": nama !== "-" ? nama : "________________"
       };
@@ -2431,7 +2439,6 @@
       for (const [tag, val] of Object.entries(replacements)) {
         out = out.split(tag).join(escapeXml(val));
       }
-      // Tangani placeholder yang terpecah antar tag XML di dalam paragraf Word
       out = out.replace(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g, (para) => {
         const plain = para.replace(/<[^>]+>/g, "");
         if (!plain.includes("{{")) return para;
@@ -2450,7 +2457,6 @@
         const closeIdx = para.indexOf("</w:t>", insertIdx);
         if (closeIdx === -1) return para;
         let cleaned = para.slice(0, insertIdx) + escapeXml(replacedPlain) + para.slice(closeIdx);
-        // Kosongkan sisa <w:t> lain dalam paragraf yang sama jika terpotong
         cleaned = cleaned.replace(/(<w:t\b[^>]*>)([\s\S]*?)(<\/w:t>)/g, (m, open, inner, close, offset) => {
           if (offset === insertIdx - firstTMatch[0].length) return m;
           return inner.includes("{{") || inner.includes("}}") ? `${open}${close}` : m;
@@ -2584,7 +2590,7 @@
         });
       }
 
-      const trainerDisplay = d.trainer !== "-" ? d.trainer : "Feri Setiawan";
+      const trainerDisplay = d.trainer !== "-" ? d.trainer : "________________";
       const namaDisplay = d.nama !== "-" ? d.nama : "________________";
       const ttdHtml = isKasir
         ? `
@@ -2638,7 +2644,7 @@
             </tr>
             <tr>
               <td class="lbl">Posisi</td><td>${d.posisi !== "-" ? d.posisi : (isKasir ? "Kasir" : "-")}</td>
-              <td class="lbl">Nama Trainer</td><td>${trainerDisplay}</td>
+              <td class="lbl">Nama Trainer</td><td>${d.trainer}</td>
             </tr>
             <tr>
               <td class="lbl">Cabang</td><td>${d.cabang}</td>
