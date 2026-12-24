@@ -1,0 +1,20 @@
+{
+  "name": "RAJA GADAI - Assessment",
+  "short_name": "RG Assess",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0914",
+  "theme_color": "#4c1d95",
+  "icons": [
+    {
+      "src": "./logo-rg.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "./logo-rg.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
