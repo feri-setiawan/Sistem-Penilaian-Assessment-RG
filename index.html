@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAJA GADAI - Training & QA | Sistem Evaluasi & Form Assessment</title>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <style>
     :root {
       --rg-purple: #5b21b6;
@@ -60,7 +61,6 @@
       margin: 0 auto;
     }
 
-    /* TOPBAR ENTERPRISE */
     .rg-header {
       background: linear-gradient(115deg, #1b0f3a 0%, #4c1d95 45%, #065f46 88%, #059669 100%);
       color: #ffffff;
@@ -146,7 +146,6 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
-    /* PAGE NAV */
     .page-nav {
       display: flex;
       align-items: center;
@@ -191,7 +190,6 @@
       color: var(--rg-muted);
     }
 
-    /* LOGIN */
     .login-wrapper {
       max-width: 430px;
       margin: 56px auto;
@@ -248,7 +246,6 @@
       display: none;
     }
 
-    /* LAYOUT */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr 410px;
@@ -346,7 +343,6 @@
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
     }
 
-    /* TABS */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -377,7 +373,6 @@
       box-shadow: 0 6px 14px rgba(91, 33, 182, 0.24);
     }
 
-    /* CRITERIA CARDS */
     .criteria-list {
       display: flex;
       flex-direction: column;
@@ -470,7 +465,6 @@
       color: var(--rg-text);
     }
 
-    /* SIDEBAR & MODERN SCORE DASHBOARD */
     .sidebar {
       position: sticky;
       top: 18px;
@@ -744,7 +738,6 @@
       min-height: 16px;
     }
 
-    /* RIWAYAT / DATABASE PAGE */
     .history-toolbar {
       display: flex;
       gap: 10px;
@@ -936,7 +929,6 @@
         <span class="history-count-pill" id="historyCountPill">0 data tersimpan</span>
       </div>
 
-      <!-- HALAMAN 1: FORM EVALUASI -->
       <main class="main-grid" id="appSection">
         <div class="left-stack">
           <section class="card">
@@ -968,7 +960,7 @@
               </div>
               <div class="input-group">
                 <label for="namaTrainer">Nama Trainer</label>
-                <input type="text" id="namaTrainer" placeholder="Nama trainer" oninput="hitungSemua()" />
+                <input type="text" id="namaTrainer" placeholder="Feri Setiawan" oninput="hitungSemua()" />
               </div>
               <div class="input-group">
                 <label for="tanggalAssessment">Tanggal Assessment</label>
@@ -1057,7 +1049,7 @@
           <button type="button" class="btn-emerald" onclick="simpanKeRiwayat()">Simpan ke Riwayat / Database</button>
           <button type="button" class="btn-primary" onclick="copyRingkasan()">Copy Hasil Penilaian</button>
           <div class="btn-row">
-            <button type="button" class="btn-emerald" onclick="downloadFileWord()">Word (.doc)</button>
+            <button type="button" class="btn-emerald" onclick="downloadFileWord()">Word (.docx)</button>
             <button type="button" class="btn-danger" onclick="downloadFilePdf()">PDF (.pdf)</button>
             <button type="button" class="btn-secondary" onclick="downloadFileTxt()">TXT (.txt)</button>
           </div>
@@ -1066,7 +1058,6 @@
         </aside>
       </main>
 
-      <!-- HALAMAN 2: RIWAYAT / DATABASE & PERBANDINGAN SEMUA KARYAWAN -->
       <section class="left-stack hidden" id="historySection">
         <div class="card">
           <h2 class="section-title">
@@ -1154,6 +1145,11 @@
 
   <script>
     const STORAGE_KEY = "rg_assessment_history_v1";
+
+    const TEMPLATE_DOCX = {
+      cs: "./Form_Assessment_CS.docx",
+      kasir: "./Form_Assessment_Kasir.docx"
+    };
 
     const skalaForm = [
       { val: 1, label: "Sangat Buruk", faktor: 0.2 },
@@ -1277,7 +1273,7 @@
       },
       {
         id: "ks_complain",
-        judul: "Handling Complain",
+        judul: "Handling Customer",
         deskripsi: "Kemampuan merespons keluhan pembayaran, selisih, atau antrean dengan tenang dan solutif.",
         template: {
           5: "Sangat tenang, empatik, dan solutif dalam menangani keluhan nasabah terkait transaksi maupun antrean loket.",
@@ -1679,7 +1675,7 @@
           ks_attitude: "Attitude",
           ks_grooming: "Grooming",
           ks_service: "Service",
-          ks_complain: "Complain",
+          ks_complain: "Handling",
           ks_tugas: "Tugas/FPT",
           ks_sop: "SOP",
           ks_sistem: "Sistem",
@@ -2231,11 +2227,11 @@
       teks += `I. DATA PESERTA & SESI EVALUASI\n`;
       teks += `Nama               : ${d.nama}\n`;
       teks += `ID Karyawan        : ${d.id}\n`;
-      teks += `Posisi             : ${d.posisi}\n`;
+      teks += `Posisi             : ${d.posisi !== "-" ? d.posisi : (modePenilaian === "kasir" ? "Kasir" : "-")}\n`;
       teks += `Cabang             : ${d.cabang}\n`;
       teks += `Nilai Pretest      : ${d.pretest}\n`;
       teks += `Nilai Postest      : ${d.postest}\n`;
-      teks += `Nama Trainer       : ${d.trainer}\n`;
+      teks += `Nama Trainer       : ${d.trainer !== "-" ? d.trainer : "Feri Setiawan"}\n`;
       teks += `Tanggal Assessment : ${d.tanggal}\n`;
       teks += `Skor Akhir         : ${skorAkhir ?? 0} / 100\n`;
       teks += `Keputusan          : ${hasilText}\n\n`;
@@ -2258,8 +2254,8 @@
         teks += `III. PENILAIAN HARDSKILL BARANG JAMINAN\n`;
         const mappingFormHardskill = [
           { key: "hp_android", labelForm: "Handphone (Android)" },
-          { key: "iphone", labelForm: "iPhone" },
           { key: "laptop", labelForm: "Laptop (Windows)" },
+          { key: "iphone", labelForm: "iPhone" },
           { key: "macbook", labelForm: "MacBook" },
           { key: "kamera", labelForm: "Kamera" },
           { key: "lainnya", labelForm: "Lainnya" }
@@ -2353,68 +2349,261 @@
       tampilkanFeedback("File PDF berhasil diunduh!");
     }
 
-    function downloadFileWord() {
+    function escapeXml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function getSoftTemplateText(id, fallback = "-") {
+      const list = [...dataSoftskillCS, ...dataSoftskillKasir];
+      const item = list.find(x => x.id === id);
+      const val = stateSoftskill[id];
+      if (!item || !val) return fallback;
+      return item.template[val] || fallback;
+    }
+
+    function buildDocxReplacements() {
       const d = getFormData();
-      const softList = getActiveSoftskillList();
-      const hasilText = lastLulus ? "LULUS" : "TIDAK LULUS / REMEDIAL";
-      const hasilColor = lastLulus ? "#059669" : "#b91c1c";
-      const labelRole = modePenilaian === "kasir" ? "KASIR" : "KARYAWAN CS";
+      const isKasir = modePenilaian === "kasir";
+      const trainer = d.trainer !== "-" ? d.trainer : "Feri Setiawan";
+      const nama = d.nama !== "-" ? d.nama : "-";
 
-      let rowsSoft = "";
-      softList.forEach((item, idx) => {
-        const val = stateSoftskill[item.id];
-        const op = val ? skalaForm.find(o => o.val === val) : null;
-        const skorLabel = op ? op.label : "Belum dinilai";
-        const penjelasan = val ? item.template[val] : "Belum ada penilaian.";
-        rowsSoft += `
-          <tr>
-            <td style="text-align:center;">${idx + 1}</td>
-            <td><strong>${item.judul}</strong></td>
-            <td style="text-align:center;">${skorLabel}</td>
-            <td>${penjelasan}</td>
-          </tr>
-        `;
+      const hp = buatPenjelasanBarang("hp_android");
+      const laptop = buatPenjelasanBarang("laptop");
+      const iphone = buatPenjelasanBarang("iphone");
+      const macbook = buatPenjelasanBarang("macbook");
+      const kamera = buatPenjelasanBarang("kamera");
+      const lainnya = buatPenjelasanBarang("lainnya");
+
+      const base = {
+        "{{NAMA}}": nama,
+        "{{ID}}": d.id,
+        "{{POSISI}}": d.posisi !== "-" ? d.posisi : (isKasir ? "Kasir" : "Customer Service"),
+        "{{CABANG}}": d.cabang,
+        "{{PRETEST}}": d.pretest,
+        "{{POSTEST}}": d.postest,
+        "{{TRAINER}}": trainer,
+        "{{TANGGAL}}": d.tanggal,
+        "{{SKOR_AKHIR}}": String(lastSkorAkhir ?? 0),
+        "{{HASIL}}": lastLulus ? "LULUS" : "TIDAK LULUS",
+        "{{TTD_TRAINER}}": trainer,
+        "{{TTD_ATASAN}}": "________________",
+        "{{TTD_PESERTA}}": nama !== "-" ? nama : "________________"
+      };
+
+      if (isKasir) {
+        return {
+          ...base,
+          "{{JELAS_ATTITUDE}}": getSoftTemplateText("ks_attitude"),
+          "{{JELAS_GROOMING}}": getSoftTemplateText("ks_grooming"),
+          "{{JELAS_SERVICE}}": getSoftTemplateText("ks_service"),
+          "{{JELAS_COMPLAIN}}": getSoftTemplateText("ks_complain"),
+          "{{JELAS_TUGAS}}": getSoftTemplateText("ks_tugas"),
+          "{{JELAS_SOP}}": getSoftTemplateText("ks_sop"),
+          "{{JELAS_SISTEM}}": getSoftTemplateText("ks_sistem"),
+          "{{JELAS_KETELITIAN}}": getSoftTemplateText("ks_ketelitian")
+        };
+      }
+
+      return {
+        ...base,
+        "{{JELAS_ATTITUDE}}": getSoftTemplateText("ss_attitude"),
+        "{{JELAS_GROOMING}}": getSoftTemplateText("ss_grooming"),
+        "{{JELAS_SERVICE}}": getSoftTemplateText("ss_service"),
+        "{{JELAS_HANDLING}}": getSoftTemplateText("ss_handling"),
+        "{{JELAS_TUGAS}}": getSoftTemplateText("ss_tugas"),
+        "{{JELAS_SOP}}": getSoftTemplateText("ss_sop"),
+        "{{JELAS_HP_ANDROID}}": hp.penjelasan,
+        "{{JELAS_LAPTOP}}": laptop.penjelasan,
+        "{{JELAS_IPHONE}}": iphone.penjelasan,
+        "{{JELAS_MACBOOK}}": macbook.penjelasan,
+        "{{JELAS_KAMERA}}": kamera.penjelasan,
+        "{{JELAS_LAINNYA}}": lainnya.penjelasan
+      };
+    }
+
+    function replacePlaceholdersInXml(xmlText, replacements) {
+      let out = xmlText;
+      for (const [tag, val] of Object.entries(replacements)) {
+        out = out.split(tag).join(escapeXml(val));
+      }
+      // Tangani placeholder yang terpecah antar tag XML di dalam paragraf Word
+      out = out.replace(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g, (para) => {
+        const plain = para.replace(/<[^>]+>/g, "");
+        if (!plain.includes("{{")) return para;
+        let replacedPlain = plain;
+        let changed = false;
+        for (const [tag, val] of Object.entries(replacements)) {
+          if (replacedPlain.includes(tag)) {
+            replacedPlain = replacedPlain.split(tag).join(String(val ?? ""));
+            changed = true;
+          }
+        }
+        if (!changed) return para;
+        const firstTMatch = para.match(/<w:t\b[^>]*>/);
+        if (!firstTMatch) return para;
+        const insertIdx = firstTMatch.index + firstTMatch[0].length;
+        const closeIdx = para.indexOf("</w:t>", insertIdx);
+        if (closeIdx === -1) return para;
+        let cleaned = para.slice(0, insertIdx) + escapeXml(replacedPlain) + para.slice(closeIdx);
+        // Kosongkan sisa <w:t> lain dalam paragraf yang sama jika terpotong
+        cleaned = cleaned.replace(/(<w:t\b[^>]*>)([\s\S]*?)(<\/w:t>)/g, (m, open, inner, close, offset) => {
+          if (offset === insertIdx - firstTMatch[0].length) return m;
+          return inner.includes("{{") || inner.includes("}}") ? `${open}${close}` : m;
+        });
+        return cleaned;
       });
+      return out;
+    }
 
-      let hardSectionHtml = "";
-      if (modePenilaian === "cs") {
-        const mappingFormHardskill = [
-          { key: "hp_android", labelForm: "Handphone (Android)" },
-          { key: "iphone", labelForm: "iPhone" },
-          { key: "laptop", labelForm: "Laptop (Windows)" },
-          { key: "macbook", labelForm: "MacBook" },
-          { key: "kamera", labelForm: "Kamera" },
-          { key: "lainnya", labelForm: "Lainnya" }
-        ];
+    async function downloadFileWord() {
+      const mode = modePenilaian === "kasir" ? "kasir" : "cs";
+      const templateUrl = TEMPLATE_DOCX[mode] || TEMPLATE_DOCX.cs;
 
-        let rowsHard = "";
-        mappingFormHardskill.forEach((row, idx) => {
-          const res = buatPenjelasanBarang(row.key);
-          rowsHard += `
-            <tr>
-              <td style="text-align:center;">${idx + 1}</td>
-              <td><strong>${row.labelForm}</strong></td>
-              <td style="text-align:center;">${res.skor}</td>
-              <td>${res.penjelasan}</td>
-            </tr>
-          `;
+      try {
+        if (typeof JSZip === "undefined") {
+          throw new Error("JSZip belum termuat");
+        }
+
+        const res = await fetch(templateUrl, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`Template tidak ditemukan (${res.status})`);
+        }
+
+        const arrayBuffer = await res.arrayBuffer();
+        const zip = await JSZip.loadAsync(arrayBuffer);
+        const replacements = buildDocxReplacements();
+
+        const xmlTargets = Object.keys(zip.files).filter(
+          (name) =>
+            name.startsWith("word/") &&
+            name.endsWith(".xml") &&
+            /document|header|footer/.test(name)
+        );
+
+        for (const fileName of xmlTargets) {
+          const originalXml = await zip.file(fileName).async("string");
+          const patchedXml = replacePlaceholdersInXml(originalXml, replacements);
+          zip.file(fileName, patchedXml);
+        }
+
+        const blob = await zip.generateAsync({
+          type: "blob",
+          mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         });
 
-        hardSectionHtml = `
-          <h2>III. Penilaian Hardskill Barang Jaminan</h2>
-          <table>
-            <thead>
-              <tr>
-                <th style="width:6%;">No</th>
-                <th style="width:28%;">Kategori Barang</th>
-                <th style="width:16%;">Skor</th>
-                <th style="width:50%;">Penjelasan Evaluasi</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHard}</tbody>
-          </table>
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = buatNamaFile("docx");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        tampilkanFeedback(`Form .docx (${mode.toUpperCase()}) berhasil diunduh!`);
+      } catch (err) {
+        console.warn("Fallback ke HTML Word:", err);
+        downloadFileWordFallbackHtml();
+        tampilkanFeedback("Template .docx gagal dimuat; memakai fallback .doc.");
+      }
+    }
+
+    function downloadFileWordFallbackHtml() {
+      const d = getFormData();
+      const isKasir = modePenilaian === "kasir";
+      const softList = getActiveSoftskillList();
+      const hasilText = lastLulus ? "LULUS" : "TIDAK LULUS";
+      const hasilColor = lastLulus ? "#059669" : "#dc2626";
+      const skalaLabels = ["Sangat Buruk", "Buruk", "Cukup", "Baik", "Sangat Baik"];
+
+      function buatBlokAspek(judul, selectedLabel, penjelasan) {
+        const selSkor = skalaLabels.map(lbl => {
+          const aktif = (selectedLabel || "").toLowerCase() === lbl.toLowerCase();
+          return `<td style="text-align:center; font-size:9.5pt; ${
+            aktif
+              ? "background-color:#d1fae5; color:#065f46; font-weight:bold; border:1.5px solid #059669;"
+              : "color:#475569;"
+          }">${aktif ? "✔ " + lbl : lbl}</td>`;
+        }).join("");
+
+        return `
+          <tr>
+            <td colspan="6" style="background-color:#ede9fe; color:#4c1d95; font-weight:bold; font-size:10.5pt; padding:6px 8px;">
+              ${judul}
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight:bold; width:18%; background-color:#f8fafc;">Skor</td>
+            ${selSkor}
+          </tr>
+          <tr>
+            <td style="font-weight:bold; background-color:#f8fafc;">Penjelasan</td>
+            <td colspan="5" style="line-height:1.4;">${penjelasan || "&nbsp;"}</td>
+          </tr>
+          <tr>
+            <td style="font-weight:bold; background-color:#f8fafc;">Penilaian Operasional</td>
+            <td colspan="5" style="height:26px;">&nbsp;</td>
+          </tr>
+          <tr><td colspan="6" style="border:none; height:8px;"></td></tr>
         `;
       }
+
+      let isiTabelAspek = "";
+
+      softList.forEach(item => {
+        const val = stateSoftskill[item.id];
+        const op = val ? skalaForm.find(o => o.val === val) : null;
+        const labelSkor = op ? op.label : "";
+        const penjelasan = val ? item.template[val] : "Belum ada penilaian.";
+
+        const judulAspek = (isKasir && item.id === "ks_complain")
+          ? "Handling Customer"
+          : item.judul;
+
+        isiTabelAspek += buatBlokAspek(judulAspek, labelSkor, penjelasan);
+      });
+
+      if (!isKasir) {
+        const mappingBarang = [
+          { key: "hp_android", judul: "Pemahaman pengecekan barang jaminan Handphone" },
+          { key: "laptop", judul: "Pemahaman pengecekan barang jaminan Laptop" },
+          { key: "iphone", judul: "Pemahaman pengecekan barang jaminan Iphone" },
+          { key: "macbook", judul: "Pemahaman pengecekan barang jaminan Macbook" },
+          { key: "kamera", judul: "Pemahaman pengecekan barang jaminan Kamera" },
+          { key: "lainnya", judul: "Pemahaman pengecekan barang jaminan lainnya" }
+        ];
+
+        mappingBarang.forEach(row => {
+          const res = buatPenjelasanBarang(row.key);
+          isiTabelAspek += buatBlokAspek(row.judul, res.skor, res.penjelasan);
+        });
+      }
+
+      const trainerDisplay = d.trainer !== "-" ? d.trainer : "Feri Setiawan";
+      const namaDisplay = d.nama !== "-" ? d.nama : "________________";
+      const ttdHtml = isKasir
+        ? `
+          <table class="ttd">
+            <tr>
+              <td style="width:33.3%;">Trainer / Penilai,<br><br><br><br>( ${trainerDisplay} )</td>
+              <td style="width:33.3%;">Atasan / Operasional,<br><br><br><br>( ________________ )</td>
+              <td style="width:33.3%;">Karyawan / Peserta,<br><br><br><br>( ${namaDisplay} )</td>
+            </tr>
+          </table>
+        `
+        : `
+          <table class="ttd">
+            <tr>
+              <td style="width:50%;">Trainer / Penilai,<br><br><br><br>( ${trainerDisplay} )</td>
+              <td style="width:50%;">Karyawan / Peserta,<br><br><br><br>( ${namaDisplay} )</td>
+            </tr>
+          </table>
+        `;
 
       const htmlDoc = `
         <html xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -2422,59 +2611,46 @@
               xmlns="http://www.w3.org/TR/REC-html40">
         <head>
           <meta charset="utf-8" />
-          <title>Laporan Hasil Assessment ${labelRole}</title>
+          <title>Form Assessment Karyawan ${isKasir ? "Kasir" : "CS"}</title>
           <style>
-            body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b; }
-            h1 { font-size: 16pt; color: #4c1d95; margin-bottom: 2px; }
-            h2 { font-size: 12pt; color: #4c1d95; margin-top: 18px; margin-bottom: 6px; border-bottom: 2px solid #059669; padding-bottom: 3px; }
-            table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-            th, td { border: 1px solid #cbd5e1; padding: 7px 9px; vertical-align: top; }
-            th { background-color: #4c1d95; color: #ffffff; font-size: 10pt; }
-            .info td { border: 1px solid #cbd5e1; padding: 6px 8px; }
-            .lbl { background-color: #ede9fe; font-weight: bold; width: 22%; }
+            @page { size: A4; margin: 1.5cm; }
+            body { font-family: Calibri, Arial, sans-serif; font-size: 10pt; color: #1e293b; }
+            h1 { font-size: 14pt; text-align: center; color: #4c1d95; margin: 0 0 2px 0; }
+            .sub { text-align: center; font-size: 9.5pt; color: #475569; margin: 0 0 12px 0; }
+            table { width: 100%; border-collapse: collapse; }
+            td { border: 1px solid #94a3b8; padding: 5px 7px; vertical-align: top; }
+            .lbl { font-weight: bold; background-color: #f1f5f9; width: 18%; }
+            .ttd td { border: none; text-align: center; padding-top: 28px; }
           </style>
         </head>
         <body>
-          <h1>LAPORAN HASIL ASSESSMENT ${labelRole}</h1>
-          <p style="margin-top:0; color:#475569;"><strong>RAJA GADAI</strong> &mdash; Training &amp; Quality Assurance</p>
+          <h1>FORM ASSESSMENT KARYAWAN ${isKasir ? "KASIR" : "CS"}</h1>
+          <p class="sub">RAJA GADAI &mdash; Training &amp; Quality Assurance</p>
 
-          <h2>I. Data Peserta &amp; Sesi Evaluasi</h2>
-          <table class="info">
+          <table style="margin-bottom:12px;">
             <tr>
-              <td class="lbl">Nama</td><td>${d.nama}</td>
-              <td class="lbl">Nilai Pretest</td><td>${d.pretest}</td>
+              <td class="lbl">Nama</td><td style="width:32%;">${d.nama}</td>
+              <td class="lbl">Hasil Pretest</td><td style="width:32%;">${d.pretest}</td>
             </tr>
             <tr>
-              <td class="lbl">ID Karyawan</td><td>${d.id}</td>
-              <td class="lbl">Nilai Postest</td><td>${d.postest}</td>
+              <td class="lbl">ID</td><td>${d.id}</td>
+              <td class="lbl">Hasil Postest</td><td>${d.postest}</td>
             </tr>
             <tr>
-              <td class="lbl">Posisi</td><td>${d.posisi}</td>
-              <td class="lbl">Nama Trainer</td><td>${d.trainer}</td>
+              <td class="lbl">Posisi</td><td>${d.posisi !== "-" ? d.posisi : (isKasir ? "Kasir" : "-")}</td>
+              <td class="lbl">Nama Trainer</td><td>${trainerDisplay}</td>
             </tr>
             <tr>
               <td class="lbl">Cabang</td><td>${d.cabang}</td>
-              <td class="lbl">Tanggal Assessment</td><td>${d.tanggal}</td>
-            </tr>
-            <tr>
-              <td class="lbl">Skor Akhir</td><td><strong>${lastSkorAkhir} / 100</strong></td>
-              <td class="lbl">Keputusan</td><td><strong style="color:${hasilColor};">${hasilText}</strong></td>
+              <td class="lbl">Hasil</td><td><strong style="color:${hasilColor};">${hasilText}</strong></td>
             </tr>
           </table>
 
-          <h2>II. ${modePenilaian === "kasir" ? "Penilaian Kasir & Operasional" : "Penilaian Softskill & Pengetahuan Operasional"}</h2>
           <table>
-            <thead>
-              <tr>
-                <th style="width:6%;">No</th>
-                <th style="width:28%;">Aspek Penilaian</th>
-                <th style="width:16%;">Skor</th>
-                <th style="width:50%;">Penjelasan Evaluasi</th>
-              </tr>
-            </thead>
-            <tbody>${rowsSoft}</tbody>
+            ${isiTabelAspek}
           </table>
-          ${hardSectionHtml}
+
+          ${ttdHtml}
         </body>
         </html>
       `;
@@ -2488,7 +2664,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      tampilkanFeedback("File Word (.doc) berhasil diunduh!");
+      tampilkanFeedback(`Form Word (${isKasir ? "Kasir" : "CS"}) berhasil diunduh!`);
     }
 
     function resetPenilaian() {
@@ -2502,11 +2678,5 @@
       hitungSemua();
     }
   </script>
-
-  <ElicitationsGroup message="Pengembangan berikutnya untuk rekap semua karyawan:">
-    <Elicitation label="Tambahkan highlight warna sel terendah" query="Highlight warna merah muda pada nilai aspek terendah di tabel perbandingan semua karyawan." />
-    <Elicitation label="Tambahkan rekap rata-rata per cabang" query="Tambahkan tabel ringkasan rata-rata skor dan persentase kelulusan per cabang di halaman Riwayat & Perbandingan." />
-    <Elicitation label="Export tabel perbandingan ke Excel/CSV" query="Sertakan semua kolom aspek kompetensi saat Export CSV dari tabel perbandingan karyawan." />
-  </ElicitationsGroup>
 </body>
 </html>
