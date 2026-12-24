@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAJA GADAI - Training & QA | Sistem Evaluasi & Form Assessment</title>
+  <link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#4c1d95" />
   <link rel="icon" type="image/jpeg" href="./logo-rg.jpg" />
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -2683,6 +2685,10 @@
       renderHardskill();
       hitungSemua();
     }
-  </script>
+  if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+</script>
 </body>
 </html>
